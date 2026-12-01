@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Расход воды КГ-3М(н)Д</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light;--bg:#e9eef0;--card:#fff;--ink:#10222b;--ink2:#4a5d66;--ink3:#71828a;--line:#d2dbdf;--line2:#e6ecee;--in:#f0f6fa;--inb:#b9cdd9;--acc:#0b5c86;--acc2:#e2eff7;
+--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--crit:#a8231f;--critb:#fdebea;--warn:#875200;--warnb:#fff3d9;--ok:#14653a;--okb:#e3f4ea;--r:8px}
+*{box-sizing:border-box}html{scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums lining-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 12px;min-height:34px}
+button:hover{border-color:var(--acc);color:var(--acc)}button.pri{background:var(--acc);border-color:var(--acc);color:#fff}button.pri:hover{background:#094b6e;color:#fff}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+.bar{max-width:1320px;margin:0 auto;padding:8px 20px;display:flex;gap:8px 20px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:650;font-size:17px;margin-right:auto;min-width:0}.brand small{display:block;font-weight:400;font-size:13px;color:var(--ink2)}
+.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.tools button,.tools select{padding:4px 10px;min-height:32px;font-size:14px}
+.tools select{border:1px solid var(--line);border-radius:6px;background:#fff}
+nav{max-width:1320px;margin:0 auto;padding:0 20px;display:flex;gap:2px;overflow-x:auto}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:8px 14px;white-space:nowrap;color:var(--ink2)}
+nav button[aria-selected=true]{color:var(--acc);border-color:var(--acc);font-weight:600}
+nav .bd{display:inline-block;min-width:18px;padding:0 5px;margin-left:5px;border-radius:9px;font-size:12px;line-height:18px;background:var(--warnb);color:var(--warn);font-weight:600}nav .bd.err{background:var(--critb);color:var(--crit)}
+main{max-width:1320px;margin:0 auto;padding:16px 20px 80px}
+.sum{display:grid;grid-template-columns:1.5fr repeat(7,1fr);background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:16px;overflow:hidden}
+.sum div{padding:10px 14px;border-left:1px solid var(--line2);min-width:0}.sum div:first-child{border:0;background:var(--acc);color:#fff}
+.sum span{display:block;font-size:12.5px;color:var(--ink2)}.sum div:first-child span{color:#d6e8f3}.sum b{font-size:20px;font-weight:600;white-space:nowrap}.sum div:first-child b{font-size:26px;line-height:1.1}.sum i{font-style:normal;font-size:13px;font-weight:400;margin-left:3px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:16px}
+h2{font-size:17px;margin:0 0 4px;font-weight:650}h3{font-size:15px;margin:18px 0 6px;font-weight:650}.hint{color:var(--ink2);font-size:14px;margin:0 0 12px;max-width:85ch}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.cols>.card{margin:0}.cols{margin-bottom:16px}
+.f{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px 14px}.f label{font-size:13px;color:var(--ink2);display:block}.f .w{grid-column:span 2}
+input[type=text],input[type=date],select,textarea{width:100%;background:var(--in);border:1px solid var(--inb);border-radius:5px;padding:5px 8px;color:var(--ink);min-height:32px}
+textarea{font:13px/1.4 Consolas,"Cascadia Mono",monospace;resize:vertical}
+input.bad{border-color:var(--crit);background:var(--critb)}
+.tw{overflow-x:auto;margin:0 -2px;padding:2px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--line);padding:4px 7px;text-align:center;vertical-align:middle}
+th{font-size:12.5px;font-weight:500;color:var(--ink2);background:#f6f9fa;line-height:1.25}tr.no th{font-size:11.5px;padding:1px;color:var(--ink3)}
+td.i{padding:2px}td.i input,td.i select{border:1px solid transparent;border-radius:3px;text-align:center;padding:3px 4px;min-height:30px;min-width:56px}td.i select{text-align:left}td.i input:hover,td.i select:hover{border-color:var(--inb)}td.i input:focus{border-color:var(--acc);background:#fff}
+td.l{text-align:left}td.o{background:#fff}td.res{font-weight:650;background:var(--acc2)}
+table.narrow{width:auto}
+tr.v td:first-child{box-shadow:inset 3px 0 var(--s1)}tr.d td{background:#f3f1ea}tr.e td.o{background:#f6f9fa}
+.row-act{white-space:nowrap}.row-act button{padding:0 7px;min-height:28px;border-color:transparent;background:none;color:var(--ink3)}.row-act button:hover{color:var(--acc);border-color:var(--line)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px;margin-bottom:14px}
+.chip{padding:4px 6px;text-align:center;line-height:1.2;position:relative}.chip b{display:block;font-size:15px}.chip span{font-size:12.5px;color:var(--ink2)}.chip[aria-current=true]{background:var(--acc);border-color:var(--acc);color:#fff}.chip[aria-current=true] span{color:#d6e8f3}
+.chip.err::after,.chip.warn::after{content:"!";position:absolute;right:5px;top:3px;width:16px;height:16px;line-height:16px;border-radius:50%;font-size:12px;font-weight:700;background:var(--warnb);color:var(--warn)}.chip.err::after{background:var(--critb);color:var(--crit)}
+.vg{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px;align-items:start}.vh{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.vh h2{margin:0}
+.formula{background:var(--acc2);border-radius:6px;padding:10px 14px;margin-top:12px;font-size:16px;overflow-wrap:anywhere}.formula b{font-weight:650}
+.iss{list-style:none;margin:0;padding:0;display:grid;gap:6px}.iss li{display:grid;grid-template-columns:92px 1fr auto;gap:10px;padding:7px 10px;border-radius:6px;background:#f6f9fa;font-size:14.5px;align-items:baseline}
+.iss .k{font-weight:600;font-size:13px}.iss .err{background:var(--critb)}.iss .err .k{color:var(--crit)}.iss .warn{background:var(--warnb)}.iss .warn .k{color:var(--warn)}.iss .note .k{color:var(--ink2)}.iss button{min-height:26px;padding:1px 9px;font-size:13px}
+.good{background:var(--okb);color:var(--ok);border-radius:6px;padding:8px 12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex-wrap:wrap}.seg button{border:0;border-radius:0;min-height:32px}.seg button+button{border-left:1px solid var(--line)}.seg button[aria-pressed=true]{background:var(--acc2);color:var(--acc);font-weight:600}
+.opt{display:grid;gap:10px}.opt>div{display:grid;grid-template-columns:210px 1fr;gap:12px;align-items:center}.opt .t{font-size:14px;color:var(--ink2)}
+details summary{cursor:pointer;color:var(--acc);margin:6px 0}
+svg{display:block;max-width:100%}svg text{font-family:inherit;fill:var(--ink2)}
+.ep{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.ep figure{margin:0}.ep figcaption{font-size:13px;color:var(--ink2);text-align:center}
+.lg{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--ink2);margin:2px 0 8px}.lg i{display:inline-block;width:22px;height:0;border-top:2.5px solid;vertical-align:middle;margin-right:6px}
+#tip{position:fixed;z-index:50;pointer-events:none;background:#10222b;color:#fff;padding:7px 10px;border-radius:6px;font-size:13px;line-height:1.4;display:none;white-space:nowrap}
+.calc{font-size:15px;line-height:1.75}.calc .ln{margin-left:18px}
+#report{display:none}
+.rep h2{font-size:16px;margin:20px 0 6px}.rep .ttl{text-align:center;font-size:18px;font-weight:650;margin:0 0 2px}.rep table{font-size:13px}.rep th,.rep td{padding:2px 4px}.rep p{margin:3px 0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#10222b;color:#fff;border-radius:6px;padding:9px 16px;z-index:60}
+@media(max-width:1000px){.cols,.vg{grid-template-columns:minmax(0,1fr)}.sum{grid-template-columns:repeat(4,1fr)}.sum div:first-child{grid-column:span 1}.sum b,.sum div:first-child b{font-size:18px}}
+@media(max-width:620px){main{padding:12px 12px 60px}.bar,nav{padding-left:12px;padding-right:12px}.sum{grid-template-columns:repeat(2,1fr)}.sum div{border-top:1px solid var(--line2)}.f{grid-template-columns:1fr 1fr}.opt>div{grid-template-columns:1fr;gap:3px}.card{padding:14px 12px}.iss li{grid-template-columns:1fr}header{position:static}.vg svg{max-width:250px}.cw{min-width:0;overflow-x:auto}.cw svg{min-width:820px;max-width:none}}
+@media print{@page{size:A4 landscape;margin:10mm}body{background:#fff;font-size:12px}header,main,.toast,#tip{display:none!important}#report{display:block}.rep .pb{break-before:page}.rep tr,.rep figure{break-inside:avoid}.rep h2{break-after:avoid}.ep{grid-template-columns:repeat(8,1fr);gap:6px}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+td.i select{min-width:150px}table.disc td.l{white-space:nowrap}table.disc tbody tr{height:17px}table.disc td{padding-top:1px;padding-bottom:1px}.acts label{white-space:nowrap}.acts label select{width:auto}
+@media screen{.card.rep{overflow-x:auto}}
+@media print{.rep svg.sec{width:100%;height:158mm;break-inside:avoid}.rep .lg{break-after:avoid;margin:0}.rep .tw{overflow:visible}.rep h2.pb{margin-top:0}.rep table.disc{font-size:11.5px}.rep table.disc tbody tr{height:13px}.rep table.disc td{padding:0 4px}.rep .calc{columns:2;font-size:12px;line-height:1.5}.rep .calc .ln{break-inside:avoid;margin-left:8px}.rep .calc p{margin:6px 0 2px;break-after:avoid}.rep .ep{grid-template-columns:repeat(6,1fr)}}
+@media screen and (max-width:1280px){.vg{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<div class="bar"><div class="brand">Расход воды, КГ-3М(н)Д<small id="sub"></small></div>
+<div class="tools"><button type="button" data-a="blank">Новый</button><button type="button" data-a="sample">Пример: Сылва</button><button type="button" data-a="open">Открыть файл</button><button type="button" data-a="save">Сохранить файл</button><button type="button" class="pri" data-a="print">Печать / PDF</button></div></div>
+<nav id="nav" role="tablist" aria-label="Разделы"></nav>
+</header>
+<main><div class="sum" id="sum"></div><div id="view"></div></main>
+<div id="report" class="rep"></div><div id="tip"></div><input type="file" id="file" accept=".json,application/json" hidden>
+<script id="core">
+/* ====================== РАСЧЁТНОЕ ЯДРО (без интерфейса) ====================== */
+const PTS = [
+  {k:'p',  name:'пов.', f:0},    {k:'015',name:'0,15',f:.15}, {k:'02',name:'0,2',f:.2},
+  {k:'04', name:'0,4', f:.4},    {k:'05', name:'0,5', f:.5},  {k:'06',name:'0,6',f:.6},
+  {k:'08', name:'0,8', f:.8},    {k:'085',name:'0,85',f:.85}, {k:'d', name:'дно', f:1}];
+const BASE_PTS = ['p','02','06','08','d'];
+
+const FORMULAS = {
+  f5r:{name:'5 точек, эпюра правильная', need:['p','02','06','08','d'], fn:v=>.1*(v.p+3*v['02']+3*v['06']+2*v['08']+v.d),
+       tex:v=>`0,1·(${v.p} + 3·${v['02']} + 3·${v['06']} + 2·${v['08']} + ${v.d})`},
+  f5i:{name:'5 точек, эпюра неправильная', need:['p','02','06','08','d'], fn:v=>.05*v.p+.347*(v['02']+v['06'])+.173*v['08']+.083*v.d,
+       tex:v=>`0,050·${v.p} + 0,347·(${v['02']} + ${v['06']}) + 0,173·${v['08']} + 0,083·${v.d}`},
+  f2:{name:'2 точки (0,2 и 0,8)', need:['02','08'], fn:v=>(v['02']+v['08'])/2, tex:v=>`(${v['02']} + ${v['08']}) / 2`},
+  f106:{name:'1 точка (v 0,6)', need:['06'], fn:v=>v['06'], tex:v=>`${v['06']}`},
+  f102:{name:'1 точка (0,9·v 0,2)', need:['02'], fn:v=>.9*v['02'], tex:v=>`0,9·${v['02']}`},
+  f6:{name:'6 точек (заросшее русло)', need:['p','02','04','06','08','d'], fn:v=>.1*(v.p+2*v['02']+2*v['04']+2*v['06']+2*v['08']+v.d),
+       tex:v=>`0,1·(${v.p} + 2·${v['02']} + 2·${v['04']} + 2·${v['06']} + 2·${v['08']} + ${v.d})`},
+  f3v:{name:'3 точки 0,15; 0,5; 0,85 (заросшее)', need:['015','05','085'], fn:v=>(v['015']+v['05']+v['085'])/3, tex:v=>`(${v['015']} + ${v['05']} + ${v['085']}) / 3`},
+  f105:{name:'1 точка (0,9·v 0,5; заросшее)', need:['05'], fn:v=>.9*v['05'], tex:v=>`0,9·${v['05']}`},
+  f3:{name:'3 точки 0,2; 0,6; 0,8 (доп., нет в методике)', need:['02','06','08'], fn:v=>(v['02']+2*v['06']+v['08'])/4, tex:v=>`(${v['02']} + 2·${v['06']} + ${v['08']}) / 4`}
+};
+
+function num(s){
+  if(s===null||s===undefined) return null;
+  if(typeof s==='number') return isFinite(s)?s:null;
+  const t=String(s).replace(/\s+/g,'').replace(',','.').replace('−','-');
+  if(t===''||!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(t)) return null;
+  return parseFloat(t);
+}
+/* округление: half — 5 вверх; even — по правилу чётной цифры */
+function rd(x,d,mode){
+  if(x===null||x===undefined||!isFinite(x)) return null;
+  const k=Math.pow(10,d), y=Math.abs(x)*k, e=1e-9*Math.max(1,y); let f=Math.floor(y+e), r=y-f, n;
+  if(Math.abs(r-.5)<=e) n=(mode==='even')?(f%2===0?f:f+1):f+1; else n=r>.5?f+1:f;
+  const out=Math.sign(x)*n/k; return parseFloat(out.toFixed(Math.max(0,d)));
+}
+function sigDec(x,sig,maxDec){ if(!x) return Math.min(maxDec,2); return Math.min(maxDec, sig-1-Math.floor(Math.log10(Math.abs(x))+1e-12)); }
+function rs(x,sig,maxDec,mode){ if(x===null||x===undefined||!isFinite(x)) return null; return rd(x,sigDec(x,sig,maxDec),mode); }
+function fd(x,d){ return (x===null||x===undefined||!isFinite(x))?'':x.toFixed(d).replace('.',','); }
+function fs(x,sig,maxDec,mode){ if(x===null||x===undefined||!isFinite(x)) return ''; const r=rs(x,sig,maxDec,mode); return fd(r,Math.max(0,sigDec(r,sig,maxDec))); }
+/* точности по методике, п. 3–8 */
+const FMT = {
+  Q:(x,m)=>x===null||x===undefined?'':Math.abs(x)>=1?fs(x,3,3,m):fs(x,2,3,m),
+  F:(x,m)=>fs(x,3,2,m), v:(x,m)=>fs(x,3,2,m), B:(x,m)=>fs(x,3,1,m),
+  h:(x,m)=>x===null||x===undefined?'':fd(rd(x,x<5?2:1,m),x<5?2:1), I:(x,m)=>fs(x,2,3,m)
+};
+const ACC = { Q:(x,m)=>Math.abs(x)>=1?rs(x,3,3,m):rs(x,2,3,m), F:(x,m)=>rs(x,3,2,m), B:(x,m)=>rs(x,3,1,m) };
+
+/* тарировочная таблица: строки «n v» или «0,8 v v v …» (10 граф по 0,01) */
+function parseCalib(text){
+  const pts=[];
+  for(const line of String(text||'').split(/\r?\n/)){
+    if(/^\s*[^\d\s]/.test(line)) continue;
+    const a=(line.match(/\d+(?:[.,]\d+)?/g)||[]).map(num);
+    if(a.length===2) pts.push([a[0],a[1]]);
+    else if(a.length>2){ if(a[0]===0&&a[1]===.01) continue;
+      for(let j=1;j<a.length&&j<=10;j++) pts.push([+(a[0]+(j-1)*.01).toFixed(2),a[j]]); }
+  }
+  pts.sort((a,b)=>a[0]-b[0]);
+  return pts.filter((p,i)=>i===0||p[0]!==pts[i-1][0]);
+}
+function calibV(S,pts,n){
+  if(n===null) return null;
+  if(S.calib.mode==='eq'){ const a=num(S.calib.a),b=num(S.calib.b); return a===null||b===null?null:a+b*n; }
+  if(!pts.length||n<pts[0][0]-1e-9||n>pts[pts.length-1][0]+1e-9) return null;
+  for(let i=0;i<pts.length;i++){
+    if(Math.abs(pts[i][0]-n)<1e-9) return pts[i][1];
+    if(pts[i][0]>n){const p=pts[i-1],q=pts[i];return p[1]+(q[1]-p[1])*(n-p[0])/(q[0]-p[0]);}
+  }
+  return null;
+}
+/* монотонная кубическая кривая (PCHIP) — «плавная кривая» без выбросов */
+function pchip(xs,ys){
+  const n=xs.length; if(n===1) return ()=>ys[0];
+  const h=[],s=[]; for(let i=0;i<n-1;i++){h[i]=xs[i+1]-xs[i];s[i]=(ys[i+1]-ys[i])/h[i];}
+  const d=new Array(n);
+  if(n===2) d[0]=d[1]=s[0]; else {
+    for(let i=1;i<n-1;i++){ if(s[i-1]*s[i]<=0) d[i]=0; else {const a=2*h[i]+h[i-1],b=h[i]+2*h[i-1]; d[i]=(a+b)/(a/s[i-1]+b/s[i]);} }
+    const end=(h0,h1,s0,s1)=>{let e=((2*h0+h1)*s0-h0*s1)/(h0+h1); if(e*s0<=0)e=0; else if(s0*s1<=0&&Math.abs(e)>3*Math.abs(s0))e=3*s0; return e;};
+    d[0]=end(h[0],h[1],s[0],s[1]); d[n-1]=end(h[n-2],h[n-3],s[n-2],s[n-3]);
+  }
+  return x=>{ if(x<=xs[0])return ys[0]; if(x>=xs[n-1])return ys[n-1];
+    let i=0; while(x>xs[i+1])i++; const t=(x-xs[i])/h[i],t2=t*t,t3=t2*t;
+    return (2*t3-3*t2+1)*ys[i]+(t3-2*t2+t)*h[i]*d[i]+(-2*t3+3*t2)*ys[i+1]+(t3-t2)*h[i]*d[i+1]; };
+}
+function integrate(f,a,b,n){ let s=0,h=(b-a)/n; for(let i=0;i<=n;i++) s+=(i===0||i===n?.5:1)*f(a+i*h); return s*h; }
+
+function levelVal(r){ if(!r) return null; const a=num(r.o),p=num(r.p); return a===null?null:a+(p||0); }
+
+/* поправка на угол относа троса (подводная часть, по Наставлению, вып. 6, ч. I) */
+const CABLE_K=[[0,0],[4,.001],[6,.002],[8,.003],[10,.005],[12,.007],[14,.010],[16,.013],[18,.016],[20,.020],[22,.025],[24,.030],[26,.035],[28,.041],[30,.047],[32,.054],[34,.061],[36,.068],[38,.076],[40,.084]];
+function cableK(ang){
+  if(ang===null||ang<=0) return 0;
+  if(ang>=90) return null;
+  if(ang>40) return (1-Math.cos(ang*Math.PI/180))*0.36;
+  for(let i=1;i<CABLE_K.length;i++) if(ang<=CABLE_K[i][0]){
+    const [a0,k0]=CABLE_K[i-1],[a1,k1]=CABLE_K[i];
+    return k0+(k1-k0)*(ang-a0)/(a1-a0);
+  }
+  return 0;
+}
+
+function pickFormula(v,shape,channel,useF3){
+  const has=k=>FORMULAS[k].need.every(p=>v[p]!==null&&v[p]!==undefined);
+  const base=useF3?[shape==='i'?'f5i':'f5r','f3','f2','f106','f102','f105']
+                  :[shape==='i'?'f5i':'f5r','f2','f106','f102','f105'];
+  const order=channel==='veg'?['f6','f3v','f105',...base]:base;
+  return order.find(has)||null;
+}
+
+function compute(S,opt){
+  opt=opt||{}; const m=S.set.round, R={issues:[],rows:[],verts:[],comps:[],W:[]};
+  const vSrc=opt.vSource||S.set.vSource, aSrc=opt.vavgSource||S.set.vavgSource, pv=+S.set.vPrec||2;
+  const warn=(lvl,tab,msg,extra)=>R.issues.push(Object.assign({lvl,tab,msg},extra));
+  /* --- уровни, срезка --- */
+  const L=S.levels, gs0=levelVal(L.gs[0]),gs2=levelVal(L.gs[2]),op0=levelVal(L.op[0]),op2=levelVal(L.op[2]);
+  const mean=(a,b)=>a!==null&&b!==null?(a+b)/2:(a!==null?a:b);
+  R.lev={gs:L.gs.map(levelVal),op:L.op.map(levelVal),s0:levelVal(L.snd[0]),s1:levelVal(L.snd[1])};
+  R.lev.Hgs=mean(gs0,gs2); R.lev.Hop=mean(op0,op2);
+  R.lev.dgs=gs0!==null&&gs2!==null?gs2-gs0:null; R.lev.dop=op0!==null&&op2!==null?op2-op0:null;
+  R.lev.Hs=mean(R.lev.s0,R.lev.s1); R.lev.Hq=R.lev.Hgs!==null?R.lev.Hgs:R.lev.Hop;
+  const cutM=num(L.cut);
+  R.lev.cut=cutM!==null?cutM:(R.lev.Hq!==null&&R.lev.Hs!==null?rd(R.lev.Hq-R.lev.Hs,0,m):0);
+  for(const [d,n] of [[R.lev.dgs,'гидростворе'],[R.lev.dop,'основном посту']]) if(d!==null&&Math.abs(d)>3)
+    warn('warn','data',`Уровень на ${n} изменился на ${fd(Math.abs(d),0)} см. Среднее арифметическое «до и после» допустимо при изменении до 2–3 см.`);
+  /* --- уклон --- */
+  const sl=S.slope,LL=num(sl.L),fall=(u,l)=>{u=num(u);l=num(l);return u!==null&&l!==null?(u-l)/100:null;};
+  const d0=fall(sl.u0,sl.l0),d1=fall(sl.u1,sl.l1),I=d=>d!==null&&LL?d/LL*1000:null;
+  R.slope={d0,d1,i0:I(d0),i1:I(d1)}; R.slope.calc=mean(R.slope.i0,R.slope.i1);
+  const im=num(sl.manual); R.slope.I=im!==null?im:R.slope.calc;
+  if(im!==null&&R.slope.calc!==null&&Math.abs(im-R.slope.calc)>.02+.05*Math.abs(im))
+    warn('warn','data',`Уклон: в книжке записано ${FMT.I(im,m)} ‰, а по отметкам и L получается ${FMT.I(R.slope.calc,m)} ‰. Принято записанное значение. Проверьте отметки уклонных постов и L.`);
+  /* --- промеры --- */
+  const cut=R.lev.cut/100;
+  S.rows.forEach((r,i)=>{
+    const x=num(r.x),h1=num(r.h1),h2=num(r.h2),ice=num(r.ice)||0,su=num(r.slush)||0;
+    const ang=num(r.ang), cMan=num(r.corr), hm=mean(h1,h2);
+    if(ang!==null&&(ang<0||ang>=90)) warn('err','depth',`Строка =${30+i}: некорректный угол относа троса (${fd(ang,1)}°).`);
+    else if(ang!==null&&ang>30) warn('warn','depth',`Строка =${30+i}: большой угол относа троса (${fd(ang,1)}° > 30°). Проверьте измерение глубины.`);
+    const kAng=ang!==null&&ang>0&&ang<90?cableK(ang):0;
+    const cAuto=hm!==null&&kAng?rd(hm*kAng,2,m):0;
+    const c=cMan!==null?Math.abs(cMan):cAuto;
+    const hw=hm===null?null:rd(hm-ice-su-c,2,m);
+    const hc=hw===null?null:(r.t==='e'&&hw===0?0:rd(hw+cut,2,m));
+    if(hc!==null&&hc<0) warn('err','depth',`Строка =${30+i}: глубина со срезкой отрицательная.`);
+    R.rows.push({i,r,t:r.t,x,hm,hw,hc,ice,slush:su,ang,corr:c,corrAuto:cAuto,ok:x!==null&&hc!==null});
+  });
+  let nV=0; R.rows.forEach(o=>{ if(o.t==='v') o.no=++nV; });
+  R.rows.forEach(o=>{ if(!o.ok) warn('err','depth',`Строка =${30+o.i}: не заполнено ${o.x===null?'расстояние':'значение глубины'}.`); });
+  const W=R.rows.filter(o=>o.ok);
+  for(let i=1;i<W.length;i++) if(W[i].x<=W[i-1].x) warn('err','depth',`Строка =${30+W[i].i}: расстояние ${fd(W[i].x,2)} м не больше предыдущего ${fd(W[i-1].x,2)} м.`);
+  if(W.length&&(W[0].t!=='e'||W[W.length-1].t!=='e')) warn('err','depth','Первая и последняя строки промеров должны быть урезами воды.');
+  /* --- скорости --- */
+  const pts=S.calib.mode==='table'?parseCalib(S.calib.text):[]; R.calN=pts.length; R.calRange=pts.length?[pts[0][0],pts[pts.length-1][0]]:null;
+  const minT=num(S.set.minT);
+  let vmax=null,vmaxAt='',npts=0;
+  R.rows.filter(o=>o.t==='v').forEach(o=>{
+    const V=o.r.vel||{pts:{}}, out={no:o.no,row:o,pts:{},v:{},shape:V.shape||'r'}, over=[];
+    PTS.forEach(P=>{
+      const q=V.pts[P.k]||{}, t=(q.t||[]).map(num), used=t.filter(z=>z!==null), rev=num(q.rev);
+      const T=used.length?used[used.length-1]:null, N=rev!==null&&used.length?rev*used.length:null;
+      const n=N!==null&&T?rd(N/T,2,m):null, vc0=calibV(S,pts,n), vb0=num(q.v);
+      const vc=vc0===null?null:rd(vc0,pv,m), vb=vb0===null?null:rd(vb0,pv,m);
+      const v=vSrc==='book'?(vb!==null?vb:vc):(vc!==null?vc:vb);
+      const z=num(q.z), tag={vert:o.no}, at=`Вертикаль ${o.no}, ${P.name}`;
+      out.pts[P.k]={N,T,n,vc,vb,v,z};
+      if(v!==null){ out.v[P.k]=v; npts++; if(vmax===null||v>vmax){vmax=v;vmaxAt=`вертикаль ${o.no}, ${P.name}`;} }
+      for(let i=1;i<used.length;i++) if(used[i]<=used[i-1]){warn('err','vel',`${at}: отсчёты секундомера не возрастают (${used[i-1]} → ${used[i]}).`,tag);break;}
+      if(T!==null&&minT&&T<minT) warn('warn','vel',`${at}: время измерения ${T} с меньше ${minT} с.`,tag);
+      if(n!==null&&vc===null&&vb===null) warn('err','vel',`${at}: n = ${fd(n,2)} вне тарировочной таблицы, скорость не определена.`,tag);
+      if(vc0!==null&&vb0!==null&&Math.abs(vc0-vb0)>Math.max(.0016,pv===2?.0051:0)) warn('note','vel',`${at}: в книжке v = ${fd(vb0,3)}, а по градуировке при n = ${fd(n,2)} выходит ${fd(vc0,3)} м/с.`,tag);
+      if(z!==null&&o.hw!==null&&v!==null){
+        if(P.k!=='p'&&P.k!=='d'&&Math.abs(z-P.f*o.hw)>.05) warn('note','vel',`${at}: вертушка опущена на ${fd(z,2)} м, а ${P.name}·h = ${fd(P.f*o.hw,2)} м.`,tag);
+        if(z>o.hw+1e-9) over.push(`${P.name} — ${fd(z,2)} м`);
+      }
+    });
+    if(over.length) warn('note','vel',`Вертикаль ${o.no}: глубина опускания больше рабочей глубины ${fd(o.hw,2)} м (${over.join('; ')}). Похоже, в отсчёт вошло расстояние до низа груза.`,{vert:o.no});
+    const fk=V.formula&&V.formula!=='auto'?V.formula:pickFormula(out.v,out.shape,S.set.channel,S.set.useF3);
+    out.fk=fk; out.auto=!V.formula||V.formula==='auto';
+    const ep=PTS.filter(P=>out.v[P.k]!==undefined).map(P=>{const z=out.pts[P.k].z;
+      let e=P.f; if((P.k==='p'||P.k==='d')&&z!==null&&o.hw&&z<=o.hw&&z>=0) e=z/o.hw; return [e,out.v[P.k],P.k];}).sort((a,b)=>a[0]-b[0]);
+    for(let i=ep.length-1;i>0;i--) if(ep[i][0]-ep[i-1][0]<1e-6) ep.splice(i,1);
+    out.ep=ep; if(ep.length){ const g=pchip(ep.map(p=>p[0]),ep.map(p=>p[1])); out.g=g; out.vgr=rd(integrate(g,0,1,400),2,m); }
+    let va=null,sub='';
+    if(fk==='own'){ va=num(V.own); sub='задано вручную'; if(va!==null&&!out.g){out.g=()=>va;out.vgr=rd(va,2,m);} }
+    else if(fk==='epure'){ va=out.vgr===undefined?null:out.vgr; sub='площадь эпюры / h'; }
+    else if(fk&&FORMULAS[fk]&&FORMULAS[fk].need.every(k=>out.v[k]!==undefined)){
+      va=FORMULAS[fk].fn(out.v); const s={}; for(const k in out.v) s[k]=fd(out.v[k],pv); sub=FORMULAS[fk].tex(s); }
+    else if(fk&&FORMULAS[fk]) warn('err','vel',`Вертикаль ${o.no}: для формулы «${FORMULAS[fk].name}» не хватает точек.`,{vert:o.no});
+    out.raw=va; out.calc=va===null?null:rd(va,2,m); out.sub=sub; out.book=num(V.book);
+    out.vm=aSrc==='book'&&out.book!==null?out.book:out.calc;
+    const vs=Object.values(out.v);
+    if(out.vm===null) warn('err','vel',`Вертикаль ${o.no}: средняя скорость не вычислена, нет данных.`,{vert:o.no});
+    if(vs.length&&out.book!==null&&out.calc!==null){
+      const lo=Math.min(...vs),hi=Math.max(...vs), has=ks=>ks.every(k=>out.v[k]!==undefined), cut2=x=>Math.floor(x*100+1e-9)/100;
+      if(out.book>hi+.005||out.book<lo-.005){
+        const miss=has(BASE_PTS)&&Math.abs(FORMULAS.f5i.fn(out.v)+.917*out.v.d-out.book)<.006;
+        const nine=has(['02','08'])&&Math.abs(.9*out.v['02']-out.book)<.006;
+        warn('err','vel',`Вертикаль ${o.no}: в книжке vср = ${fd(out.book,2)}, а все измеренные скорости в пределах ${fd(lo,3)}–${fd(hi,3)}. По формуле ${fd(out.calc,2)}.`+
+          (miss?' Записанное число получается, если забыть множитель 0,083 при v дно.':nine?' Записанное число равно 0,9·v 0,2, хотя есть и точка 0,8.':''),{vert:o.no});
+      } else if(Math.abs(out.book-out.calc)>.0051){
+        const z5=has(['02','06','08','d'])&&out.v.p===undefined, zv=z5?.1*(3*out.v['02']+3*out.v['06']+2*out.v['08']+out.v.d):null;
+        const tr=out.raw!==null&&Math.abs(cut2(out.raw)-out.book)<1e-9;
+        warn(Math.abs(out.book-out.calc)>.015?'warn':'note','vel',`Вертикаль ${o.no}: в книжке vср = ${fd(out.book,2)}, по формуле ${fd(out.calc,2)} (до округления ${fd(out.raw,4)}).`+
+          (tr?' В книжке лишние знаки отброшены, а не округлены.':zv!==null&&Math.abs(zv-out.book)<.01?' Похоже, взята 5-точечная формула, где v пов принята равной 0.':''),{vert:o.no});
+      }
+    }
+    o.vert=out; R.verts.push(out);
+  });
+  R.vmax=vmax; R.vmaxAt=vmaxAt; R.npts=npts;
+  for(let i=1;i<R.verts.length-1;i++){ const a=R.verts[i-1].vm,b=R.verts[i].vm,c=R.verts[i+1].vm; if(a&&b&&c){const q=b/((a+c)/2); if(q>1.4||q<.6)
+    warn('warn','charts',`Вертикаль ${R.verts[i].no}: резкий перелом эпюры по ширине (${fd(a,2)} → ${fd(b,2)} → ${fd(c,2)} м/с). Проверьте среднюю скорость.`,{vert:R.verts[i].no});}}
+  /* --- площади и частичные расходы --- */
+  R.ok=!R.issues.some(x=>x.lvl==='err'&&x.tab==='depth')&&W.length>2;
+  if(!R.ok) return R;
+  R.W=W;
+  const isM=o=>o.t!=='p'; let cur=null,Fv=0,Fm=0,Q=0,qok=true;
+  for(let i=0;i<W.length-1;i++){
+    const a=W[i],b=W[i+1];
+    if(isM(a)) cur={a,f:0,idx:[]};
+    const land=a.t==='e'&&b.t==='e', hm=(a.hc+b.hc)/2, dx=b.x-a.x, ff=land?0:hm*dx;
+    a.next={hm:land?null:hm,b:dx,f:ff,land}; cur.f+=ff; cur.idx.push(i); if(!land) Fv+=ff;
+    if(isM(b)){
+      const c=cur; c.b=b; let k=null,vm=null;
+      if(a.t!=='p'&&land) c.kind='land';
+      else if(c.a.t==='v'&&b.t==='v'){ c.kind='vv'; vm=c.a.vert.vm!==null&&b.vert.vm!==null?(c.a.vert.vm+b.vert.vm)/2:null; c.txt=`(${fd(c.a.vert.vm,2)} + ${fd(b.vert.vm,2)}) / 2`; }
+      else if(c.a.t==='v'||b.t==='v'){ const V=c.a.t==='v'?c.a:b,E=c.a.t==='v'?b:c.a; k=E.t==='d'?.5:(num(E.r.k)||.7);
+        vm=V.vert.vm!==null?k*V.vert.vm:null; c.kind='kv'; c.k=k; c.txt=`${fd(k,1)}·${fd(V.vert.vm,2)}`; }
+      else if(c.a.t==='e'&&b.t==='e'){ c.kind='none'; warn('err','depth','Между двумя урезами есть промеры, но нет ни одной скоростной вертикали.'); }
+      else { c.kind='dead'; Fm+=c.f; }
+      c.vm=vm; const flow=c.kind==='vv'||c.kind==='kv';
+      c.q=flow?(vm===null?null:vm*c.f):0; if(c.q===null) qok=false; else Q+=c.q;
+      R.comps.push(c); b.comp=c; cur=null;
+    }
+  }
+  R.Fv=Fv; R.Fm=Fm; R.Fj=Fv-Fm; R.Qok=qok&&R.comps.some(c=>c.q>0); R.Q=R.Qok?Q:null;
+  R.Fl=R.Fsh=0; let B=0,hmax=0;
+  for(let i=0;i<W.length-1;i++){ const a=W[i],b=W[i+1],dx=b.x-a.x; if(!a.next.land) B+=dx; R.Fl+=(a.ice+b.ice)/2*dx; R.Fsh+=(a.slush+b.slush)/2*dx; }
+  W.forEach(o=>{hmax=Math.max(hmax,o.hc);});
+  R.B=B; R.hmax=hmax; R.Fo=Fv+R.Fl+R.Fsh;
+  R.acc={Q:R.Q===null?null:ACC.Q(R.Q,m),F:ACC.F(Fv,m),B:ACC.B(B,m)};
+  R.vcp=R.Q===null?null:R.acc.Q/R.acc.F; R.hcp=R.acc.F/R.acc.B;
+  R.method=`В ${R.verts.length}/${R.npts}`;
+  if(R.Q!==null&&!opt.quick) graph(R,W,m,S);
+  return R;
+}
+/* --- графический способ --- */
+function graph(R,W,m,S){
+  const M=W.filter(o=>o.t!=='p');
+  if(R.verts.some(v=>!v.g||v.vgr===null||v.vgr===undefined)) return;
+  const mk=get=>pchip(M.map(o=>o.x),M.map(o=>o.t==='v'?get(o.vert):0));
+  const vf=mk(v=>v.vgr), G={vf,surf:mk(v=>v.g(0)),bot:mk(v=>v.g(1))};
+  const inDead=x=>R.comps.some(c=>(c.kind==='dead'||c.kind==='land')&&x>=c.a.x&&x<=c.b.x);
+  G.rows=W.map(o=>{const v=o.t==='v'?o.vert.vgr:(o.t!=='p'||inDead(o.x)?0:rd(vf(o.x),2,m)); return {x:o.x,h:o.hc,v,q:rs(v*o.hc,3,2,m)||0,o};});
+  G.qf=pchip(W.map(o=>o.x),G.rows.map(r=>r.q));
+  G.Q=integrate(G.qf,W[0].x,W[W.length-1].x,4000);
+  G.hf=x=>{for(let i=0;i<W.length-1;i++) if(x<=W[i+1].x){const a=W[i],b=W[i+1]; return a.next.land?0:a.hc+(b.hc-a.hc)*(x-a.x)/(b.x-a.x);} return 0;};
+  R.G=G;
+  if(R.vmax===null) return;
+  const NX=200,NE=40,x0=W[0].x,x1=W[W.length-1].x,grid=[];
+  for(let j=0;j<=NE;j++){ const e=j/NE,fv=mk(v=>v.g(e)),row=[]; for(let i=0;i<=NX;i++) row.push(Math.max(0,fv(x0+(x1-x0)*i/NX))); grid.push(row); }
+  let step=num(S.set.iso); if(!step||step<=0){ const c=s=>Math.floor(R.vmax/s+1e-9); step=[.5,.2,.1,.05].find(s=>c(s)>=5&&c(s)<=10)||(R.vmax<.25?.05:.5); }
+  G.iso={grid,NX,NE,x0,x1,step};
+}
+</script>
+<script id="data">
+/* ====================== ДАННЫЕ: бланк и пример ====================== */
+const CAL_GR21 = `n 0,00 0,01 0,02 0,03 0,04 0,05 0,06 0,07 0,08 0,09
+0,0 0,052 0,052 0,052 0,052 0,052 0,052 0,052 0,053 0,053 0,053
+0,1 0,054 0,054 0,055 0,055 0,056 0,056 0,057 0,058 0,059 0,059
+0,2 0,060 0,061 0,062 0,063 0,064 0,065 0,066 0,067 0,068 0,070
+0,3 0,071 0,072 0,073 0,075 0,076 0,078 0,079 0,081 0,082 0,084
+0,4 0,086 0,088 0,089 0,091 0,093 0,095 0,097 0,099 0,101 0,103
+0,5 0,105 0,107 0,109 0,112 0,123 0,126 0,128 0,130 0,132 0,134
+0,6 0,136 0,139 0,141 0,143 0,145 0,147 0,150 0,152 0,154 0,156
+0,7 0,158 0,160 0,163 0,165 0,167 0,169 0,171 0,173 0,176 0,178
+0,8 0,180 0,182 0,184 0,186 0,189 0,191 0,193 0,195 0,197 0,199
+0,9 0,202 0,204 0,206 0,208 0,210 0,212 0,215 0,217 0,219 0,221
+1,0 0,223 0,225 0,228 0,230 0,232 0,234 0,236 0,238 0,241 0,243
+1,1 0,245 0,247 0,249 0,251 0,254 0,256 0,258 0,260 0,262 0,265
+1,2 0,267 0,269 0,271 0,273 0,275 0,278 0,280 0,282 0,284 0,286
+1,3 0,288 0,291 0,293 0,295 0,297 0,299 0,301 0,304 0,306 0,308
+1,4 0,310 0,312 0,314 0,317 0,319 0,321 0,323 0,325 0,327 0,330
+1,5 0,332 0,334 0,336 0,338 0,340 0,343 0,345 0,347 0,349 0,351`;
+/* восстановлена по графам 16–17 книжки «Сылва, 16.06.26» */
+const CAL_GR55 = ['0,37 0,057','0,86 0,123','0,97 0,137','0,99 0,139','1,25 0,171','1,26 0,173','1,36 0,185','1,39 0,189','1,45 0,196','1,53 0,206','1,55 0,209','1,56 0,210','1,58 0,213','1,69 0,226','1,71 0,229','1,72 0,230','1,80 0,240','1,88 0,250','1,89 0,251','1,92 0,255','1,98 0,263','2,00 0,265','2,03 0,269','2,05 0,271','2,07 0,274','2,10 0,278','2,13 0,281','2,16 0,285','2,23 0,294','2,28 0,300','2,31 0,304','2,38 0,312','2,40 0,315','2,44 0,320','2,50 0,327','2,53 0,331','2,58 0,337','2,60 0,340','2,62 0,342','2,64 0,345','2,66 0,347','2,68 0,350','2,71 0,354','2,73 0,356','2,75 0,359','2,78 0,362','2,83 0,369','2,88 0,375','2,90 0,377','2,93 0,381','2,96 0,385','2,99 0,389'].join('\n');
+
+function newVel(){ return {shape:'r',formula:'auto',own:'',book:'',pts:{}}; }
+function newRow(t){ const r={t,x:'',h1:t==='e'?'0':'',h2:'',ice:'',slush:'',ang:'',corr:''}; if(t==='e') r.k='0.7'; if(t==='v') r.vel=newVel(); return r; }
+function blank(){
+  const l=()=>({s:'',o:'',p:''});
+  return { app:'kg3m', meta:{num:'',date:'',river:'',post:'',stvor:'',dist:'',place:'',by1:'',by2:'',by3:'',by4:'',st1:'',st2:'',weather:'',wind:'',riverSt:'',
+      meter:'',meterNo:'',screw:'',contact:'',tarNo:'',tarDate:'',v0:'',T0:'',lower:'',load:'',mass:'',axis:'',zero:'',zeroBank:'left',note:'',t0:'',t1:'',prom:''},
+    levels:{time:['','',''],gs:[l(),l(),l()],op:[l(),l(),l()],snd:[l(),l()],cut:''},
+    slope:{bank:'',L:'',u0:'',l0:'',u1:'',l1:'',manual:''},
+    set:{round:'half',vPrec:'2',vSource:'calib',vavgSource:'calc',channel:'free',useF3:false,minT:'100',iso:'',allPts:false,ice:false},
+    calib:{mode:'table',text:'',a:'',b:''},
+    rows:[newRow('e'),newRow('v'),newRow('v'),newRow('v'),newRow('e')] };
+}
+function sampleSylva(){
+  const S=blank();
+  Object.assign(S.meta,{num:'',date:'2026-06-16',river:'Сылва',post:'Камаи',stvor:'',dist:'3',weather:'ясно',wind:'очень слабый',riverSt:'несёт сор',meter:'ГР',meterNo:'55',contact:'20',tarNo:'1754',tarDate:'2004-05-12',v0:'0',
+    lower:'с лодки',load:'торпеда',mass:'5',axis:'0,22',zero:'урез',zeroBank:'left',t0:'09:30',t1:'15:30',prom:''});
+  const lv=()=>({s:'19',o:'32',p:'114'});
+  S.levels.time=['9:30','','15:30']; S.levels.op[0]=lv(); S.levels.op[2]=lv(); S.levels.snd=[lv(),lv()];
+  S.slope={bank:'левый',L:'120',u0:'',l0:'',u1:'',l1:'',manual:'0,76'};
+  S.set.vPrec='3'; S.set.vSource='book'; S.calib.text=CAL_GR55;
+  /* x, h, vср в книжке, форма эпюры, точки: ключ, z см, об. за приём, отсчёты…, v */
+  const D=[
+   [2.79,1.16,'0,11','r','02 23 20 24 45 70 95 115 135 156 185 0,123|06 69 20 16 35 57 80 102 118 141 164 0,137|08 92 20 21 47 61 82 100 122 142 161 0,139'],
+   [6.79,2.04,'0,23','r','p 15 40 19 38 53 75 94 116 134 154 0,274|02 41 40 23 43 65 81 98 120 140 157 0,269|06 123 40 18 37 54 78 103 124 146 170 0,250|08 164 20 12 33 44 54 67 79 89 101 0,213|d 214 20 50 108 0,057'],
+   [10.79,2.25,'0,28','i','p 15 40 14 28 43 57 73 89 106 121 0,345|02 45 40 18 34 49 63 77 94 112 128 0,327|06 135 40 20 40 58 74 97 118 139 156 0,271|08 180 40 14 32 50 67 85 104 121 140 0,300|d 240 20 20 38 58 82 106 135 156 186 0,123'],
+   [14.79,2.50,'0,57','i','p 15 40 14 28 41 54 70 88 103 118 0,352|02 50 40 13 26 38 52 66 81 94 107 0,389|06 150 40 14 31 48 65 83 100 118 133 0,315|08 200 40 16 33 52 72 90 105 122 138 0,304|d 265 40 20 38 60 84 103 124 145 166 0,255'],
+   [18.79,2.70,'0,34','r','p 15 40 13 26 40 53 66 82 97 111 0,375|02 54 40 13 27 40 54 67 81 95 109 0,381|06 162 40 15 29 44 59 77 93 110 124 0,337|08 216 40 18 34 51 66 82 100 116 131 0,320|d 280 40 20 40 59 80 103 129 149 169 0,251'],
+   [22.79,3.05,'0,34','r','p 15 40 14 27 40 54 67 80 93 108 0,385|02 54 40 13 26 39 52 66 80 93 107 0,389|06 162 40 15 28 44 61 76 90 105 122 0,342|08 216 40 17 37 54 72 88 104 119 134 0,312|d 280 20 15 27 38 51 63 76 90 104 0,206'],
+   [26.79,2.96,'0,34','r','p 15 40 13 28 42 55 68 82 98 111 0,375|02 59 40 14 28 41 56 69 83 97 110 0,377|06 176 40 14 29 45 60 75 91 106 120 0,347|08 236 40 15 30 45 62 78 93 110 126 0,331|d 310 20 13 26 38 55 70 81 90 101 0,213'],
+   [30.79,2.83,'0,33','r','p 15 40 13 26 40 54 69 82 96 110 0,377|02 56 40 14 30 43 57 70 85 99 115 0,362|06 168 40 17 33 48 62 75 89 104 118 0,354|08 226 40 15 32 49 64 78 95 111 128 0,327|d 292 20 15 29 40 50 63 75 88 102 0,210'],
+   [34.79,2.47,'0,33','r','p 15 40 14 29 44 57 72 85 99 113 0,369|02 49 40 14 29 43 57 71 86 100 116 0,359|06 148 40 14 30 48 63 78 94 110 124 0,337|08 198 40 16 33 51 68 84 105 116 131 0,320|d 255 40 20 39 58 79 96 115 135 156 0,271'],
+   [38.79,2.25,'0,32','r','p 15 40 15 30 44 59 75 88 103 119 0,350|02 45 40 16 29 44 58 72 88 102 117 0,356|06 113 40 16 30 46 63 78 93 109 123 0,340|08 180 40 16 34 50 69 86 108 124 143 0,294|d 240 20 13 25 37 48 62 78 90 103 0,209'],
+   [42.79,1.85,'0,42','i','p 15 40 18 37 56 74 92 110 130 148 0,285|02 37 40 19 38 58 76 95 113 132 152 0,278|06 111 40 19 40 59 78 95 114 134 154 0,274|08 148 40 20 42 63 83 106 126 147 170 0,250|d 195 20 19 36 53 70 86 100 115 128 0,171'],
+   [46.79,1.58,'0,26','r','p 15 40 18 38 56 77 96 115 136 154 0,274|02 32 40 18 38 57 75 93 113 131 150 0,281|06 94 40 19 42 62 83 101 120 140 161 0,263|08 126 40 21 43 65 85 108 130 149 170 0,250|d 168 20 12 27 40 58 70 85 100 115 0,189'],
+   [50.79,1.30,'0,21','r','02 26 40 20 40 60 80 100 120 140 160 0,265|06 78 40 20 42 63 85 105 127 148 170 0,250|08 104 40 22 46 70 92 114 139 163 189 0,226|d 147 20 14 29 44 56 70 83 96 110 0,196'],
+   [54.79,1.13,'0,21','r','02 22 40 20 41 62 83 105 126 148 169 0,251|06 67 40 20 42 66 90 110 132 155 177 0,240|08 90 40 21 44 70 95 118 140 166 185 0,230|d 120 20 17 33 47 62 76 90 103 117 0,185'],
+   [58.79,0.85,'0,20','r','02 - 40 26 50 74 96 118 140 162 187 0,229|08 84 20 15 29 45 59 74 88 101 115 0,189'],
+   [62.79,0.78,'0,19','r','02 20 20 14 27 40 53 66 80 92 104 0,206|08 80 20 15 29 44 59 75 92 108 126 0,173']];
+  S.rows=[Object.assign(newRow('e'),{x:'0'})];
+  for(const d of D){ const r=newRow('v'); r.x=fd(d[0],2); r.h1=fd(d[1],2); r.vel.book=d[2]; r.vel.shape=d[3];
+    for(const p of d[4].split('|')){ const a=p.split(' '); r.vel.pts[a[0]]={z:a[1]==='-'?'':fd(+a[1]/100,2),rev:a[2],t:a.slice(3,-1),v:a[a.length-1]}; }
+    S.rows.push(r); }
+  S.rows.push(Object.assign(newRow('e'),{x:'66,79'}));
+  return S;
+}
+</script>
+<script>
+/* ====================== ИНТЕРФЕЙС ====================== */
+const KEY='kg3m-v2', $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const esc=s=>String(s===null||s===undefined?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S,R,tab='data',cur=0;
+const M=()=>S.set.round;
+/* проверка и дополнение загруженных данных до структуры бланка */
+function norm(x){
+  if(!x||typeof x!=='object'||!Array.isArray(x.rows)) throw new Error('нет таблицы промеров');
+  const b=blank(), fill=(d,s)=>{ for(const k in d){ if(s&&s[k]!==undefined&&s[k]!==null){ if(Array.isArray(d[k])) d[k]=d[k].map((e,i)=>typeof e==='object'?fill(e,(s[k]||[])[i]):String((s[k]||[])[i]||'')); else if(typeof d[k]==='object') fill(d[k],s[k]); else if(typeof d[k]==='boolean') d[k]=!!s[k]; else d[k]=String(s[k]); } } return d; };
+  const rows=x.rows; delete b.rows; fill(b,x);
+  const en=(o,k,list)=>{if(!list.includes(o[k]))o[k]=list[0];};
+  en(b.set,'round',['half','even']);en(b.set,'vPrec',['2','3']);en(b.set,'vSource',['calib','book']);en(b.set,'vavgSource',['calc','book']);en(b.set,'channel',['free','veg']);en(b.calib,'mode',['table','eq']);en(b.meta,'zeroBank',['left','right']);
+  b.rows=rows.map(r=>{const t=['e','p','v','d'].includes(r&&r.t)?r.t:'p',n=newRow(t); ['x','h1','h2','ice','slush','ang','corr'].forEach(k=>n[k]=String((r&&r[k])||(r&&r[k]===0?'0':'')));
+    if(r&&r.k&&t==='e') n.k=['0.7','0.8','0.9'].includes(r.k)?r.k:'0.7';
+    if(t==='v'&&r.vel){ n.vel.shape=r.vel.shape==='i'?'i':'r'; n.vel.formula=['auto','own','epure'].includes(r.vel.formula)||FORMULAS[r.vel.formula]?r.vel.formula:'auto'; n.vel.own=String(r.vel.own||''); n.vel.book=String(r.vel.book||'');
+      PTS.forEach(P=>{const q=(r.vel.pts||{})[P.k]; if(q) n.vel.pts[P.k]={z:String(q.z||''),rev:String(q.rev||''),t:(Array.isArray(q.t)?q.t:[]).slice(0,8).map(z=>String(z)),v:String(q.v||'')};}); }
+    return n;});
+  return b;
+}
+function get(p){ return p.split('.').reduce((o,k)=>o===undefined||o===null?undefined:o[k],S); }
+function set(p,v){ const a=p.split('.'),l=a.pop(); let o=S; a.forEach((k,i)=>{ if(o[k]===undefined) o[k]=/^\d+$/.test(a[i+1]||l)?[]:{}; o=o[k]; }); o[l]=v; }
+const inp=(p,o)=>{o=o||{};return `<input type="${o.type||'text'}" data-p="${p}" value="${esc(get(p))}"${o.ph?` placeholder="${esc(o.ph)}"`:''}${o.num?' inputmode="decimal" data-num':''}${o.lab?` aria-label="${esc(o.lab)}"`:''} autocomplete="off">`;};
+const sel=(p,opts,lab)=>`<select data-p="${p}"${lab?` aria-label="${esc(lab)}"`:''}>${opts.map(([v,t])=>`<option value="${v}"${String(get(p))===v?' selected':''}>${esc(t)}</option>`).join('')}</select>`;
+const fld=(t,p,o)=>`<label${o&&o.w?' class="w"':''}>${t}${inp(p,o)}</label>`;
+const seg=(p,opts)=>`<span class="seg">${opts.map(([v,t])=>`<button type="button" data-set="${p}" data-v="${v}" aria-pressed="${String(get(p))===v}">${t}</button>`).join('')}</span>`;
+const out=k=>`<span data-out="${k}"></span>`;
+
+/* ---------- вкладка 1: исходные данные ---------- */
+function vData(){
+  const lv=(n,i)=>`<tr><th class="l">${n}</th><td class="i">${inp('levels.time.'+i,{lab:n+', время'})}</td>`+['gs','op'].map(g=>['s','o','p'].map(k=>`<td class="i">${inp(`levels.${g}.${i}.${k}`,{num:k!=='s',lab:n+' '+({s:'№ сваи',o:'отсчёт',p:'приводка'}[k])})}</td>`).join('')+`<td class="o">${out(`lev.${g}.${i}`)}</td>`).join('')+'</tr>';
+  const sn=(n,i)=>`<tr><th class="l">${n}</th>${['s','o','p'].map(k=>`<td class="i">${inp(`levels.snd.${i}.${k}`,{num:k!=='s',lab:n})}</td>`).join('')}<td class="o">${out('lev.s'+i)}</td></tr>`;
+  return `<div class="card"><h2>Титул книжки</h2><div class="f">${fld('Расход №','meta.num')}${fld('Дата','meta.date',{type:'date'})}${fld('Река','meta.river')}${fld('Пост','meta.post')}${fld('Створ №','meta.stvor')}${fld('Расстояние до осн. поста, км','meta.dist')}${fld('Расход измерил','meta.by1')}${fld('Расход вычислил','meta.by2')}${fld('Расход проверил','meta.by3')}${fld('Гл. гидролог','meta.by4')}
+  <label>Постоянное начало на берегу${sel('meta.zeroBank',[['left','левом'],['right','правом']])}</label>${fld('За пост. начало принят','meta.zero')}</div>
+  <details><summary>Обстановка работ</summary><div class="f">${fld('Состояние реки на гидростворе','meta.st2')}${fld('Состояние на осн. посту','meta.st1')}${fld('Погода','meta.weather')}${fld('Ветер','meta.wind')}${fld('Река','meta.riverSt')}${fld('Вертушка опускается','meta.lower')}${fld('Груз, форма','meta.load')}${fld('Масса груза, кг','meta.mass')}${fld('От оси вертушки до низа груза, м','meta.axis')}${fld('Промер №','meta.prom')}${fld('Начало','meta.t0')}${fld('Конец','meta.t1')}${fld('Особые замечания','meta.note',{w:1})}</div></details></div>
+  <div class="card"><h2>Вертушка и тарировка</h2><div class="f">${fld('Вертушка, тип','meta.meter')}${fld('№ вертушки','meta.meterNo')}${fld('Винт №','meta.screw')}${fld('Контакт через, об.','meta.contact')}${fld('Тарировка №','meta.tarNo')}${fld('Дата тарировки','meta.tarDate',{type:'date'})}${fld('Начальная скорость, м/с','meta.v0')}${fld('T₀, с','meta.T0')}</div>
+  <h3>Скорость по числу оборотов</h3><p class="hint">Вставьте тарировочную таблицу из свидетельства: либо строками «0,8 и десять скоростей», либо парами «n v». Промежуточные значения берутся интерполяцией.</p>
+  <div class="acts" style="margin:0 0 10px">${seg('calib.mode',[['table','Таблица'],['eq','Уравнение v = a + b·n']])}${S.calib.mode==='table'?`<button type="button" data-a="cal21">Вставить ГР-21М № 742-65 (табл. 7)</button><button type="button" data-a="cal55">Вставить ГР № 55 (по книжке Сылвы)</button>`:''}</div>
+  ${S.calib.mode==='table'?`<textarea data-p="calib.text" rows="7" aria-label="Тарировочная таблица" spellcheck="false">${esc(S.calib.text)}</textarea><p class="hint" style="margin:6px 0 0">${out('cal')}</p>`:`<div class="f">${fld('a','calib.a',{num:1})}${fld('b','calib.b',{num:1})}</div>`}</div>
+  <div class="card"><h2>Уровни воды и срезка</h2><p class="hint">Уровень над «0» поста = отсчёт + приводка. Срезка = расчётный уровень расхода − расчётный уровень промера.</p>
+  <div class="tw"><table><thead><tr><th rowspan="2">Наблюдения, см</th><th rowspan="2">Время</th><th colspan="4">Гидроствор</th><th colspan="4">Основной пост</th></tr><tr>${('<th>№ сваи</th><th>отсчёт</th><th>приводка</th><th>над «0»</th>').repeat(2)}</tr></thead><tbody>
+  ${lv('Перед измерением скор.',0)}${lv('Во время измерения',1)}${lv('По окончании',2)}<tr><th class="l" colspan="2">Изменение уровня</th><td colspan="3"></td><td>${out('lev.dgs')}</td><td colspan="3"></td><td>${out('lev.dop')}</td></tr><tr><th class="l" colspan="2">Расчётный уровень</th><td colspan="3"></td><td class="res">${out('lev.Hgs')}</td><td colspan="3"></td><td class="res">${out('lev.Hop')}</td></tr></tbody></table></div>
+  <h3>При промерах на гидростворе</h3><div class="tw"><table class="narrow"><thead><tr><th></th><th>№ сваи</th><th>отсчёт</th><th>приводка</th><th>над «0»</th></tr></thead><tbody>${sn('Начальный',0)}${sn('Конечный',1)}</tbody></table></div>
+  <div class="f" style="margin-top:12px"><label>Срезка вручную, см (пусто — авто)${inp('levels.cut',{num:1})}</label><div><label>Принятая срезка, см</label><b style="font-size:18px">${out('lev.cut')}</b></div></div></div>
+  <div class="card"><h2>Уклон водной поверхности</h2><div class="f">${fld('Берег','slope.bank')}${fld('L, м','slope.L',{num:1})}${fld('Верхний пост, нач., см','slope.u0',{num:1})}${fld('Нижний пост, нач., см','slope.l0',{num:1})}${fld('Верхний пост, кон., см','slope.u1',{num:1})}${fld('Нижний пост, кон., см','slope.l1',{num:1})}${fld('Уклон вручную, ‰ (пусто — авто)','slope.manual',{num:1})}</div><p style="margin:12px 0 0">Падение ${out('sl.d')} м, уклон по отметкам ${out('sl.c')} ‰, принят <b>${out('sl.I')} ‰</b></p></div>
+  <div class="card"><h2>Настройки расчёта</h2><div class="opt">
+  <div><span class="t">Скорость в точке</span><div>${seg('set.vSource',[['calib','по тарировке (n → v)'],['book','записанная в книжке (графа 17)']])}</div></div>
+  <div><span class="t">Точность скорости в точке</span><div>${seg('set.vPrec',[['2','0,01 (методика)'],['3','0,001 (как в книжке)']])}</div></div>
+  <div><span class="t">Средняя скорость на вертикали</span><div>${seg('set.vavgSource',[['calc','вычислять по формуле'],['book','брать из книжки (графа 18)']])}</div></div>
+  <div><span class="t">Русло</span><div>${seg('set.channel',[['free','свободное'],['veg','заросшее растительностью']])}</div></div>
+  <div><span class="t">При 3 точках (0,2; 0,6; 0,8)</span><div>${seg('set.useF3',[['false','по методике: 2 точки (0,2 и 0,8)'],['true','3 точки (v₀,₂ + 2·v₀,₆ + v₀,₈)/4']])}</div></div>
+  <div><span class="t">Округление ровно пятёрки</span><div>${seg('set.round',[['half','в большую сторону'],['even','до чётной цифры']])}</div></div>
+  <div><span class="t">Минимальное время в точке, с</span><div style="max-width:110px">${inp('set.minT',{num:1,lab:'Минимальное время, с'})}</div></div></div></div>`;
+}
+/* ---------- вкладка 2: промеры ---------- */
+const TYPES=[['e','Урез воды'],['v','Скоростная'],['p','Промерная'],['d','Граница мёртв. пр.']];
+function vDepth(){
+  const ice=S.set.ice; const H=[['0','№ строки'],['1','Вид точки'],['','K у берега'],['2','Расстояние от пост. начала, м'],['4','Глубина I, м'],['5','Глубина II, м']].concat(ice?[['7','Лёд, м'],['8','Шуга, м'],['9','Угол относа, °'],['10','Поправка, м (пусто — авто)']]:[]).concat([['11','Рабочая глубина, м'],['3','Со срезкой, м'],['12','Глубина между, м'],['13','Расстояние между, м'],['14','Площадь между промерн., м²'],['15','Площадь между скоростн., м²'],['','']]);
+  return `<div class="card"><h2>Промеры глубин</h2><p class="hint">Голубые ячейки — ввод, белые считаются сами. Столбцы можно вставлять прямо из Excel; Enter и стрелки переходят по ячейкам. Глубина II не обязательна. При вводе угла относа (°) поправка на подводную часть троса считается автоматически, если поле поправки пустое.</p>
+  <div class="acts" style="margin:0 0 10px">${seg('set.ice',[['false','Открытое русло'],['true','Лёд, шуга, относ троса']])}</div>
+  <div class="tw"><table id="snd"><thead><tr>${H.map(h=>`<th>${h[1]}</th>`).join('')}</tr><tr class="no">${H.map(h=>`<th>${h[0]}</th>`).join('')}</tr></thead><tbody>
+  ${S.rows.map((r,i)=>`<tr class="${r.t}"><td>=${30+i}</td><td class="i"><select data-type="${i}" aria-label="Вид точки, строка ${30+i}">${TYPES.map(([v,t])=>`<option value="${v}"${r.t===v?' selected':''}>${v==='v'&&r.t==='v'?'Скоростная № '+S.rows.slice(0,i+1).filter(q=>q.t==='v').length:t}</option>`).join('')}</select></td>
+  <td class="i">${r.t==='e'?sel(`rows.${i}.k`,[['0.7','0,7 пологий'],['0.8','0,8 обрыв, неровн. стенка'],['0.9','0,9 гладкая стенка']],'Коэффициент K'):r.t==='d'?'0,5':''}</td>
+  ${['x','h1','h2'].concat(ice?['ice','slush','ang','corr']:[]).map(k=>`<td class="i">${inp(`rows.${i}.${k}`,{num:1,lab:`Строка ${30+i}, ${({x:'расстояние',h1:'глубина I',h2:'глубина II',ice:'лёд',slush:'шуга',ang:'угол',corr:'поправка'})[k]}`})}</td>`).join('')}
+  ${['hw','hc','hm','b','f','F'].map(k=>`<td class="o">${out(`row.${i}.${k}`)}</td>`).join('')}
+  <td class="row-act"><button type="button" data-ins="${i}" title="Вставить строку ниже" aria-label="Вставить строку ниже">＋</button><button type="button" data-del="${i}" title="Удалить строку" aria-label="Удалить строку">✕</button></td></tr>`).join('')}
+  </tbody></table></div>
+  <div class="acts"><button type="button" data-a="sortx">Упорядочить по расстоянию</button><span class="hint" style="margin:0">Fв = <b>${out('Fv')}</b> м², B = <b>${out('B')}</b> м, hср = <b>${out('hcp')}</b> м</span></div></div>
+  <div class="card"><h2>Профиль водного сечения</h2><div class="cw" data-live="profile"></div></div>`;
+}
+/* ---------- вкладка 3: скорости ---------- */
+const velRows=()=>S.rows.map((r,i)=>({r,i})).filter(o=>o.r.t==='v');
+function vVel(){
+  const L=velRows(); if(!L.length) return `<div class="card"><h2>Скорости</h2><p>Нет скоростных вертикалей. Отметьте их на вкладке «Промеры».</p></div>`;
+  cur=Math.max(0,Math.min(cur,L.length-1)); const {r,i}=L[cur],P0=`rows.${i}.vel`;
+  const shown=PTS.filter(P=>BASE_PTS.includes(P.k)||S.set.allPts||S.set.channel==='veg'||Object.values(r.vel.pts[P.k]||{}).some(z=>Array.isArray(z)?z.some(Boolean):z));
+  return `<div class="card"><div class="chips" data-live="chips"></div>
+  <div class="vh"><button type="button" data-a="prev"${cur?'':' disabled'}>←</button><h2>Вертикаль ${cur+1}</h2><button type="button" data-a="next"${cur<L.length-1?'':' disabled'}>→</button><span>Расстояние <b>${out('cv.x')}</b> м, рабочая глубина <b>${out('cv.h')}</b> м</span><button type="button" data-a="allpts" style="margin-left:auto">${S.set.allPts?'Только основные точки':'Показать все точки'}</button></div>
+  <div class="vg"><div><div class="tw"><table><thead><tr><th rowspan="2">Точка</th><th rowspan="2">Глубина опускания, м</th><th rowspan="2">Об. за приём</th><th colspan="8">Отсчёты по секундомеру, с</th><th rowspan="2">Сумма об.</th><th rowspan="2">n, об/с</th><th rowspan="2">v по тарировке</th><th rowspan="2">v в книжке</th><th rowspan="2">v принятая</th></tr><tr>${[1,2,3,4,5,6,7,8].map(n=>`<th>${n}</th>`).join('')}</tr><tr class="no">${[3,4,6,7,8,9,10,11,12,13,14,15,16,'','17',''].map(n=>`<th>${n}</th>`).join('')}</tr></thead><tbody>
+  ${shown.map(P=>{const q=`${P0}.pts.${P.k}`;return `<tr><th>${P.name}</th><td class="i"><input type="text" inputmode="decimal" data-num data-p="${q}.z" value="${esc(get(q+'.z'))}" data-ph="${P.k}" aria-label="${P.name}, глубина опускания"></td><td class="i">${inp(q+'.rev',{num:1,lab:P.name+', обороты за приём'})}</td>${[0,1,2,3,4,5,6,7].map(j=>`<td class="i"><input type="text" inputmode="decimal" data-num data-p="${q}.t.${j}" value="${esc(get(q+'.t.'+j))}" style="min-width:42px" aria-label="${P.name}, отсчёт ${j+1}"></td>`).join('')}<td class="o">${out('cv.N.'+P.k)}</td><td class="o">${out('cv.n.'+P.k)}</td><td class="o">${out('cv.vc.'+P.k)}</td><td class="i">${inp(q+'.v',{num:1,lab:P.name+', скорость в книжке'})}</td><td class="res">${out('cv.v.'+P.k)}</td></tr>`;}).join('')}
+  </tbody></table></div>
+  <div class="f" style="margin-top:14px"><label>Форма эпюры${sel(P0+'.shape',[['r','правильная'],['i','неправильная']])}</label><label class="w">Формула средней скорости${sel(P0+'.formula',[['auto','автоматически по точкам']].concat(Object.entries(FORMULAS).map(([k,f])=>[k,f.name]),[['epure','графически: площадь эпюры / h'],['own','своё значение']]))}</label>${r.vel.formula==='own'?fld('Своё значение, м/с',P0+'.own',{num:1}):''}<label>vср в книжке (графа 18)${inp(P0+'.book',{num:1})}</label></div>
+  <div class="formula" data-live="formula"></div></div><div><div data-live="epure"></div></div></div></div>
+  <div class="card"><h2>Замечания по вертикали</h2><div data-live="vissues"></div></div>`;
+}
+/* ---------- вкладка 4: расход ---------- */
+function discTable(R){
+  if(!R.ok) return '<p>Заполните промеры.</p>'; const m=M(); let h='';
+  R.comps.forEach((c,i)=>{ const nm=o=>o.t==='v'?o.no:o.t==='e'?'урез':'м.п.', vv=o=>o.t==='v'?fd(o.vert.vm,2):'0';
+    if(!i) h+=`<tr><td rowspan="2">${nm(c.a)}</td><td rowspan="2">${vv(c.a)}</td><td style="height:13px"></td><td></td><td></td><td></td></tr>`;
+    const t=c.kind==='land'?'суша':c.kind==='dead'?'мёртвое пространство':c.kind==='none'?'нет скоростей':c.vm===null?'нет скорости':`${c.txt} = ${fd(rd(c.vm,2,m),2)}`;
+    h+=`<tr><td rowspan="2" class="l">${t}</td><td rowspan="2">${fd(c.vm===null?null:rd(c.vm,2,m),2)}</td><td rowspan="2">${c.kind==='land'?'':FMT.F(c.f,m)}</td><td rowspan="2">${c.q===null?'':c.kind==='land'?'':FMT.Q(c.q,m)}</td></tr>`;
+    h+=`<tr><td rowspan="2">${nm(c.b)}</td><td rowspan="2">${vv(c.b)}</td></tr>`; });
+  h+=`<tr><td style="height:13px"></td><td></td><td></td><td></td></tr><tr><th colspan="2">Итого</th><td></td><td></td><td class="res">${FMT.F(R.Fv,m)}</td><td class="res">${R.Q===null?'':FMT.Q(R.Q,m)}</td></tr>`;
+  return `<div class="tw"><table class="disc" style="max-width:820px"><thead><tr><th>№ вертикали</th><th>Средняя скорость, м/с</th><th>Вычисление</th><th>Средняя скорость между вертикалями, м/с</th><th>Площадь водного сечения, м²</th><th>Расход в интервале, м³/с</th></tr><tr class="no"><th>1</th><th>2</th><th></th><th>3</th><th>4</th><th>5</th></tr></thead><tbody>${h}</tbody></table></div>`;
+}
+function variants(){
+  const L=[], add=(n,r,q)=>{const x=q!==undefined?q:r&&r.Q; if(x!==null&&x!==undefined) L.push([n,x]);};
+  add('Аналитический: vср по формулам',compute(S,{vavgSource:'calc',quick:1}));
+  if(R.verts.length&&R.verts.every(v=>v.book!==null)) add('Аналитический: vср из книжки (графа 18)',compute(S,{vavgSource:'book',quick:1}));
+  if(R.G) add('Графический: площадь эпюры q',null,R.G.Q);
+  if(!L.length) return '<p>Данных для расчёта пока не хватает.</p>'; const b=L[0][1];
+  return `<div class="tw"><table style="max-width:820px"><thead><tr><th>Способ</th><th>Q, м³/с</th><th>Отличие от первого</th></tr></thead><tbody>${L.map(([n,q],i)=>`<tr><td class="l">${n}</td><td><b>${FMT.Q(q,M())}</b></td><td>${i?((q-b)/b*100>=0?'+':'−')+fd(Math.abs((q-b)/b*100),1)+' %':''}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function acceptedTables(R){
+  const m=M(),q=R.Q!==null&&R.ok,g=R.G&&q?` / ${FMT.Q(R.G.Q,m)}`:'',f=x=>R.ok&&x?FMT.F(x,m):'';
+  const T=(h,no,row)=>`<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr><tr class="no">${no.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody><tr>${row.map(x=>`<td>${x}</td>`).join('')}</tr></tbody></table></div>`;
+  const int=R.verts.length&&R.verts.some(v=>v.fk==='f5r')?'1':'';
+  return T(['Строка','Расчётный уровень: осн. пост, см','гидроствор, см','Расход воды, м³/с','Вычисление vср по формуле с целыми коэфф. (код 1)'],[0,1,2,3,6],['=5',fd(R.lev.Hop,0),fd(R.lev.Hgs!==null?R.lev.Hgs:R.lev.Hs,0),q?FMT.Q(R.Q,m):'',int])+'<br>'+
+  T(['Строка','Состояние реки: осн. пост','гидроствор','Расход воды, м³/с (аналит. / графич.)','Fв водного сечения, м²','Fм мёртв. пр.','Fл льда','Fш шуги','Fобщ, м²'],[0,'2–3','4–5',6,7,8,9,10,12],['=10',esc(S.meta.st1),esc(S.meta.st2),q?`<b>${FMT.Q(R.Q,m)}</b>${g}`:'',f(R.Fv),f(R.Fm),f(R.Fl),f(R.Fsh),f(R.Fo)])+'<br>'+
+  T(['Строка','vср, м/с','vнаиб, м/с','Ширина Bу, м','hср, м','hнаиб, м','Уклон I, ‰','Способ измерения','Метод вычисления'],[0,2,3,4,6,7,8,9,10],['=11',q?FMT.v(R.vcp,m):'',R.vmax===null?'':FMT.v(R.vmax,m),R.ok?FMT.B(R.B,m):'',R.ok?FMT.h(R.hcp,m):'',R.ok?FMT.h(R.hmax,m):'',R.slope.I===null?'':FMT.I(R.slope.I,m),q?R.method:'',q?(R.G?'а / г':'а'):'']);
+}
+function steps(R){
+  if(!R.ok||R.Q===null) return '<p>Появится, когда хватит данных.</p>'; const m=M(),F=x=>FMT.F(x,m),A=R.acc;
+  let h='<div class="calc"><p><b>1. Средние скорости на вертикалях</b></p>'+R.verts.map(v=>`<div class="ln">v<sub>${v.no}</sub> = ${S.set.vavgSource==='book'&&v.book!==null?'из книжки':esc(v.sub)+(v.raw!==null&&v.fk!=='own'&&v.fk!=='epure'?' = '+fd(v.raw,4):'')} ${S.set.vavgSource==='book'&&v.book!==null?'=':'≈'} <b>${fd(v.vm,2)}</b> м/с${v.fk&&FORMULAS[v.fk]?` <span style="color:var(--ink2)">(${FORMULAS[v.fk].name})</span>`:''}</div>`).join('');
+  h+='<p><b>2. Площади между скоростными вертикалями</b></p>'+R.comps.filter(c=>c.kind!=='land').map((c,i)=>`<div class="ln">f<sub>${i}</sub> = ${c.idx.map(j=>{const a=R.W[j],b=R.W[j+1];return `(${fd(a.hc,2)} + ${fd(b.hc,2)})·${fd(a.next.b,2)}/2`;}).join(' + ')} = <b>${F(c.f)}</b> м²</div>`).join('');
+  const fl=R.comps.filter(c=>c.q>0||c.vm!==null);
+  h+='<p><b>3. Частичные расходы</b></p>'+R.comps.filter(c=>c.kind!=='land').map((c,i)=>c.vm===null?'':`<div class="ln">q<sub>${i}</sub> = ${c.kind==='vv'?`(${fd(c.a.vert.vm,2)} + ${fd(c.b.vert.vm,2)})/2`:c.txt} · ${F(c.f)} = <b>${FMT.Q(c.q,m)}</b> м³/с</div>`).join('');
+  h+=`<p><b>4. Расход воды</b></p><div class="ln">Q = ${fl.map(c=>FMT.Q(c.q,m)).join(' + ')} = <b>${FMT.Q(R.Q,m)} м³/с</b></div>
+  <p><b>5. Характеристики</b></p><div class="ln">Fв = Σf = ${F(R.Fv)} м²; B = ${FMT.B(R.B,m)} м</div><div class="ln">vср = Q / Fв = ${FMT.Q(A.Q,m)} / ${F(A.F)} = <b>${FMT.v(R.vcp,m)} м/с</b>; vнаиб = <b>${R.vmax===null?'—':FMT.v(R.vmax,m)} м/с</b>${R.vmaxAt?` (${R.vmaxAt})`:''}</div><div class="ln">hср = Fв / B = ${F(A.F)} / ${FMT.B(A.B,m)} = <b>${FMT.h(R.hcp,m)} м</b>; hнаиб = <b>${FMT.h(R.hmax,m)} м</b></div><p style="color:var(--ink2);font-size:14px">Площади, полусуммы скоростей и частичные расходы перемножаются и складываются без промежуточного округления, округляется только запись (как в табл. 6 и 9 методики). Средние скорости на вертикалях округляются до 0,01 м/с.</p></div>`;
+  return h;
+}
+function issueList(L){
+  if(!L.length) return '<div class="good">Замечаний нет.</div>'; const ord={err:0,warn:1,note:2},nm={err:'Ошибка',warn:'Проверить',note:'Заметка'};
+  return `<ul class="iss">${L.slice().sort((a,b)=>ord[a.lvl]-ord[b.lvl]).map(x=>`<li class="${x.lvl}"><span class="k">${nm[x.lvl]}</span><span>${esc(x.msg)}</span><button type="button" data-go="${x.tab}" data-vert="${x.vert||''}">Перейти</button></li>`).join('')}</ul>`;
+}
+function vDisc(){ return `<div class="card"><h2>Вычисление расхода воды</h2><p class="hint">Q = K·v₁·f₀ + (v₁ + v₂)/2·f₁ + … + K·vₙ·fₙ</p><div data-live="disc"></div></div><div class="card"><h2>Сравнение способов</h2><div data-live="variants"></div></div><div class="card"><h2>Принятые данные</h2><div data-live="accepted"></div></div><div class="card"><h2>Проверка исходных данных</h2><div data-live="issues"></div></div><div class="card"><h2>Ход расчёта с подстановкой чисел</h2><details><summary>Показать</summary><div data-live="steps"></div></details></div>`; }
+function vCharts(){ return `<div class="card"><h2>Графическая обработка расхода</h2><p class="hint">Средняя, поверхностная и донная скорости по ширине, эпюра элементарных расходов, профиль с изотахами. Наведите курсор, чтобы прочитать значения. Расход графическим способом: <b>${out('Qg')}</b> м³/с.</p><div class="acts" style="margin:0 0 8px"><label style="display:flex;gap:8px;align-items:center">Шаг изотах, м/с ${sel('set.iso',[['','авто'],['0.05','0,05'],['0.1','0,10'],['0.2','0,20'],['0.5','0,50']])}</label><button type="button" data-a="svg">Скачать чертёж (SVG)</button></div><div class="cw" data-live="section"></div></div><div class="card"><h2>Эпюры скоростей на вертикалях</h2><p class="hint">Пунктир — средняя скорость по площади эпюры, точки — измеренные скорости.</p><div data-live="epures"></div></div><div class="card"><h2>Таблица графической обработки</h2><div data-live="gtab"></div></div>`; }
+function vReport(){ return `<div class="card"><h2>Отчёт</h2><p class="hint">Заполненные таблицы книжки КГ-3М(н)Д, графики и ход расчёта. В окне печати можно выбрать «Сохранить как PDF».</p><div class="acts" style="margin-top:0"><button type="button" class="pri" data-a="print">Печать / PDF</button><button type="button" data-a="csv">Скачать таблицы (CSV для Excel)</button></div></div><div class="card rep" data-live="report"></div>`; }
+
+/* ---------- графики ---------- */
+const NS='xmlns="http://www.w3.org/2000/svg"';
+function nice(max,n){ const r=max/n,p=Math.pow(10,Math.floor(Math.log10(r))),q=[1,2,2.5,5,10].find(k=>k*p>=r-1e-12)*p; return q; }
+const dec=s=>Math.max(0,Math.min(3,Math.ceil(-Math.log10(s)+(/^(25|2\.5|0\.25|0\.025)/.test(String(+s.toPrecision(2)))?.4:0)-1e-9)));
+const path=(f,a,b,X,Y,n)=>{let s='';for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;s+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1);}return s;};
+function epure(v,w,h,vmx){
+  if(!v||!v.ep||!v.ep.length) return '<p class="hint">Нет измеренных скоростей.</p>'; const l=34,t=20,b=8,r=10; vmx=vmx||Math.max(...v.ep.map(p=>p[1]))*1.12||1; const st=nice(vmx,4),top=Math.ceil(vmx/st-1e-9)*st, X=x=>l+(w-l-r)*x/top, Y=e=>t+(h-t-b)*e; let s='';
+  for(let x=0;x<=top+1e-9;x+=st) s+=`<line x1="${X(x)}" x2="${X(x)}" y1="${t}" y2="${h-b}" stroke="#e2e9ec"/><text x="${X(x)}" y="${t-6}" font-size="11" text-anchor="middle">${fd(x,dec(st))}</text>`;
+  [0,.2,.4,.6,.8,1].forEach(e=>s+=`<line x1="${l}" x2="${w-r}" y1="${Y(e)}" y2="${Y(e)}" stroke="#e2e9ec"/><text x="${l-5}" y="${Y(e)+4}" font-size="11" text-anchor="end">${e===0?'пов.':e===1?'дно':fd(e,1)}</text>`);
+  let p='';for(let i=0;i<=60;i++){const e=i/60;p+=(i?'L':'M')+X(Math.max(0,v.g(e))).toFixed(1)+' '+Y(e).toFixed(1);}
+  s+=`<path d="${p}L${X(0)} ${Y(1)}L${X(0)} ${Y(0)}Z" fill="#2a78d6" fill-opacity=".1"/><path d="${p}" fill="none" stroke="#2a78d6" stroke-width="2"/><line x1="${X(0)}" x2="${X(0)}" y1="${t}" y2="${h-b}" stroke="#71828a"/>`;
+  s+=`<line x1="${X(v.vgr)}" x2="${X(v.vgr)}" y1="${t}" y2="${h-b}" stroke="#10222b" stroke-dasharray="4 3"/>`;
+  v.ep.forEach(q=>s+=`<circle cx="${X(q[1])}" cy="${Y(q[0])}" r="4" fill="#2a78d6" stroke="#fff" stroke-width="1.5"><title>${PTS.find(P=>P.k===q[2]).name}: ${fd(q[1],3)} м/с</title></circle>`);
+  return `<svg ${NS} viewBox="0 0 ${w} ${h}" width="${w}" role="img" aria-label="Эпюра скорости, вертикаль ${v.no}">${s}</svg>`;
+}
+const RAMP=['#eaf3fd','#cde2fb','#b7d3f6','#9ec5f4','#86b6ef','#6da7ec','#5598e7','#3987e5','#2a78d6','#256abf','#1c5cab'];
+function contours(I,lev,X,Yz,hf){ /* шагающие квадраты, затем сшивка отрезков в линии */
+  const P=(i,j)=>[I.x0+(I.x1-I.x0)*i/I.NX,j/I.NE],segs=[];
+  for(let j=0;j<I.NE;j++)for(let i=0;i<I.NX;i++){const q=[I.grid[j][i],I.grid[j][i+1],I.grid[j+1][i+1],I.grid[j+1][i]],c=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]],pt=[];
+    for(let k=0;k<4;k++){const a=q[k],b=q[(k+1)%4];if((a<lev)!==(b<lev)){const t=(lev-a)/(b-a),A=P(...c[k]),B=P(...c[(k+1)%4]);pt.push([A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t]);}}
+    if(pt.length===2)segs.push(pt);else if(pt.length===4){segs.push([pt[0],pt[1]]);segs.push([pt[2],pt[3]]);}}
+  const k=p=>p[0].toFixed(5)+','+p[1].toFixed(5),map=new Map();segs.forEach((s,i)=>s.forEach(p=>{const z=k(p);(map.get(z)||map.set(z,[]).get(z)).push(i);}));
+  const used=new Set(),lines=[];segs.forEach((s,i)=>{if(used.has(i))return;used.add(i);const L=[s[0],s[1]];
+    for(const end of [1,0]){for(;;){const p=end?L[L.length-1]:L[0],n=(map.get(k(p))||[]).find(x=>!used.has(x));if(n===undefined)break;used.add(n);const o=segs[n],q=k(o[0])===k(p)?o[1]:o[0];end?L.push(q):L.unshift(q);}}
+    lines.push(L);});
+  return lines.map(L=>L.map(p=>[X(p[0]),Yz(p[1]*hf(p[0]))]));
+}
+function section(R,withCurves){
+  if(!R.ok) return '<p>Заполните промеры.</p>';
+  const W=R.W,G=R.G,w=1160,l=74,r=18,x0=W[0].x,x1=W[W.length-1].x,X=x=>l+(w-l-r)*(x-x0)/(x1-x0); let s='',y=14;
+  const panel=(h,max,title,n)=>{const st=nice(max,n),top=Math.ceil(max/st-1e-9)*st,t=y+18,Y=v=>t+h-h*v/top;s+=`<text x="${l}" y="${y+8}" font-size="13" style="font-weight:600;fill:#10222b">${title}</text>`;
+    for(let v=0;v<=top+1e-9;v+=st)s+=`<line x1="${l}" x2="${w-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v?'#e2e9ec':'#71828a'}"/><text x="${l-7}" y="${Y(v)+4}" font-size="12" text-anchor="end">${fd(v,dec(st))}</text>`; y=t+h+22; return Y;};
+  if(withCurves&&G){ const mv=Math.max(R.vmax||0,...R.verts.map(v=>v.vgr))*1.05; let Y=panel(150,mv,'Скорость по ширине реки, м/с',5);
+    const cv=[['surf','#1baf7a','6 3'],['bot','#eb6834','2 3'],['vf','#2a78d6','']]; cv.forEach(([k,c,d])=>s+=`<path d="${path(G[k],x0,x1,X,Y,300)}" fill="none" stroke="${c}" stroke-width="2"${d?` stroke-dasharray="${d}"`:''}/>`);
+    R.verts.forEach(v=>s+=`<circle cx="${X(v.row.x)}" cy="${Y(v.vgr)}" r="4" fill="#2a78d6" stroke="#fff" stroke-width="1.5"/>`);
+    Y=panel(120,Math.max(...G.rows.map(q=>q.q))*1.05,'Элементарный расход q = v·h, м²/с',3); const p=path(x=>Math.max(0,G.qf(x)),x0,x1,X,Y,300);
+    s+=`<path d="${p}L${X(x1)} ${Y(0)}L${X(x0)} ${Y(0)}Z" fill="#2a78d6" fill-opacity=".12"/><path d="${p}" fill="none" stroke="#2a78d6" stroke-width="2"/>`; G.rows.forEach(q=>s+=`<circle cx="${X(q.x)}" cy="${Y(q.q)}" r="3.5" fill="#2a78d6" stroke="#fff" stroke-width="1.5"/>`); }
+  const H=240,st=nice(R.hmax,5),top=Math.max(R.hmax,1e-6)*1.04,ty=y+44,Z=z=>ty+H*z/top; s+=`<text x="${l}" y="${y+8}" font-size="13" style="font-weight:600;fill:#10222b">Профиль водного сечения${G&&G.iso?` и изотахи через ${fd(G.iso.step,2)} м/с`:''}, глубина в м</text>`;
+  const pts=W.map(o=>`${X(o.x).toFixed(1)} ${Z(o.hc).toFixed(1)}`), bed=`M${X(x0)} ${Z(0)}L${pts.join('L')}L${X(x1)} ${Z(0)}Z`;
+  s+=`<path d="${bed}" fill="#eaf3fd"/>`;
+  if(G&&G.iso){ const I=G.iso,nb=Math.max(1,Math.ceil(R.vmax/I.step)),b={};
+    for(let j=0;j<I.NE;j++)for(let i=0;i<I.NX;i++){const v=(I.grid[j][i]+I.grid[j][i+1]+I.grid[j+1][i]+I.grid[j+1][i+1])/4,k=Math.floor(v/I.step);const xa=I.x0+(I.x1-I.x0)*i/I.NX,xb=I.x0+(I.x1-I.x0)*(i+1)/I.NX,ha=G.hf(xa),hb=G.hf(xb),e0=j/I.NE,e1=(j+1)/I.NE;(b[k]=b[k]||[]).push(`M${X(xa).toFixed(1)} ${Z(ha*e0).toFixed(1)}L${X(xb).toFixed(1)} ${Z(hb*e0).toFixed(1)}L${X(xb).toFixed(1)} ${Z(hb*e1).toFixed(1)}L${X(xa).toFixed(1)} ${Z(ha*e1).toFixed(1)}Z`);}
+    for(const k in b){const c=RAMP[Math.min(RAMP.length-1,Math.round(+k/Math.max(1,nb-1)*(Math.min(8,nb))))];s+=`<path d="${b[k].join('')}" fill="${c}" stroke="${c}" stroke-width=".7"/>`;}
+    const used=[]; let lab='';
+    for(let lv=I.step;lv<R.vmax;lv+=I.step) contours(I,lv,X,Z,G.hf).forEach(L=>{ if(L.length<6)return; s+=`<path d="M${L.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')}" fill="none" stroke="#16384c" stroke-width="1"/>`;
+      let len=0;for(let i=1;i<L.length;i++)len+=Math.hypot(L[i][0]-L[i-1][0],L[i][1]-L[i-1][1]); if(len<60)return; for(const f of [.5,.35,.65,.2,.8]){const q=L[Math.floor(L.length*f)]; if(q[1]<Z(0)+8||used.some(u=>Math.abs(u[0]-q[0])<34&&Math.abs(u[1]-q[1])<15))continue; used.push(q); lab+=`<text x="${q[0].toFixed(1)}" y="${(q[1]+4).toFixed(1)}" font-size="11.5" text-anchor="middle" style="fill:#10222b;paint-order:stroke;stroke:#fff;stroke-width:3px">${fd(lv,2)}</text>`; break;} });
+    s+=`<g>${lab}</g>`; }
+  for(let z=0;z<=top+1e-9;z+=st) s+=`<text x="${l-7}" y="${Z(z)+4}" font-size="12" text-anchor="end">${fd(z,dec(st))}</text><line x1="${l-4}" x2="${l}" y1="${Z(z)}" y2="${Z(z)}" stroke="#71828a"/>`;
+  s+=`<path d="${bed}" fill="none" stroke="#4a3b28" stroke-width="2"/><line x1="${l}" x2="${w-r}" y1="${Z(0)}" y2="${Z(0)}" stroke="#0b5c86" stroke-width="1.5"/>`;
+  W.forEach(o=>{ if(o.t==='v') s+=`<line x1="${X(o.x)}" x2="${X(o.x)}" y1="${Z(0)-8}" y2="${Z(o.hc)}" stroke="#10222b" stroke-width="1" stroke-opacity=".45" stroke-dasharray="5 3"/><path d="M${X(o.x)} ${Z(0)}v-18l9 4.5l-9 4.5" fill="#10222b" stroke="#10222b" stroke-width="1"/><text x="${X(o.x)+2}" y="${Z(0)-21}" font-size="12" text-anchor="middle" style="font-weight:600;fill:#10222b">${o.no}</text>`;
+    else if(o.t==='d') s+=`<line x1="${X(o.x)}" x2="${X(o.x)}" y1="${Z(0)}" y2="${Z(o.hc)}" stroke="#a8231f" stroke-dasharray="3 3"/>`; });
+  const zl=S.meta.zeroBank!=='right'; s+=`<text x="${X(x0)}" y="${Z(0)-6}" font-size="12" text-anchor="end">${zl?'УЛБ':'УПБ'}</text><text x="${X(x1)-4}" y="${Z(0)-6}" font-size="12" text-anchor="end">${zl?'УПБ':'УЛБ'}</text>`;
+  y=Z(top)+10; const rowsT=[['Расст., м',o=>fd(o.x,2)],['h, м',o=>fd(o.hc,2)]].concat(withCurves&&G?[['vср, м/с',(o,i)=>fd(G.rows[i].v,2)],['q, м²/с',(o,i)=>fd(G.rows[i].q,2)]]:[]); const rh=42;
+  rowsT.forEach(([n,f],k)=>{const yy=y+k*rh;s+=`<line x1="0" x2="${w}" y1="${yy}" y2="${yy}" stroke="#d2dbdf"/><text x="4" y="${yy+rh/2+4}" font-size="12">${n}</text>`;let last=-99;W.forEach((o,i)=>{const xx=X(o.x);if(xx-last<11)return;last=xx;s+=`<text transform="translate(${xx+4} ${yy+rh-4}) rotate(-90)" font-size="12" style="fill:#10222b">${f(o,i)}</text>`;});});
+  y+=rowsT.length*rh; s+=`<line x1="0" x2="${w}" y1="${y}" y2="${y}" stroke="#d2dbdf"/><line class="xh" x1="0" x2="0" y1="14" y2="${y}" stroke="#10222b" stroke-opacity=".5" visibility="hidden"/>`;
+  const lg=withCurves&&G?`<div class="lg"><span><i style="border-color:#2a78d6"></i>vср (средняя)</span><span><i style="border-color:#1baf7a;border-top-style:dashed"></i>vпов (поверхностная)</span><span><i style="border-color:#eb6834;border-top-style:dotted"></i>vдон (донная)</span></div>`:'';
+  return `${lg}<svg ${NS} class="sec" viewBox="0 0 ${w} ${y+4}" data-l="${l}" data-r="${r}" data-w="${w}" role="img" aria-label="Графическая обработка расхода воды" font-family="Segoe UI, Arial, sans-serif">${s}</svg>`;
+}
+function epures(R){ const L=R.verts.filter(v=>v.ep&&v.ep.length); if(!L.length) return '<p>Нет измеренных скоростей.</p>'; const mx=Math.max(...L.map(v=>Math.max(...v.ep.map(p=>p[1]))))*1.05; return `<div class="ep">${L.map(v=>`<figure>${epure(v,190,180,mx)}<figcaption>Вертикаль ${v.no}: ${fd(v.vgr,2)} м/с</figcaption></figure>`).join('')}</div>`; }
+function gtab(R){ if(!R.G) return '<p>Появится, когда хватит данных.</p>'; const z=R.G.rows; return `<div class="tw"><table class="narrow"><thead><tr><th>Точка</th><th>Расстояние, м</th><th>h, м</th><th>vср по эпюре, м/с</th><th>q, м²/с</th></tr></thead><tbody>${z.map(q=>`<tr><td>${q.o.t==='v'?q.o.no:q.o.t==='e'?'урез':q.o.t==='d'?'м.п.':'пром.'}</td><td>${fd(q.x,2)}</td><td>${fd(q.h,2)}</td><td>${fd(q.v,2)}</td><td>${fd(q.q,2)}</td></tr>`).join('')}<tr><th colspan="4">Площадь эпюры q = Q, м³/с</th><td class="res">${FMT.Q(R.G.Q,M())}</td></tr></tbody></table></div>`; }
+
+/* ---------- отчёт ---------- */
+const dt=d=>/^\d{4}-\d\d-\d\d$/.test(d)?d.split('-').reverse().join('.'):esc(d);
+function report(){
+  const m=M(),t=S.meta,L=S.levels,ice=R.rows.some(o=>o.ice||o.slush||o.ang||o.corr),z=x=>esc(x)||'—';
+  const code=(o,i)=>o.t==='v'?o.no:o.t==='d'?(i<R.rows.length/2)===(t.zeroBank!=='right')?'886':'885':o.t==='e'?((i===0)===(t.zeroBank!=='right')?(o.r.k==='0.9'?'664':'666'):(o.r.k==='0.9'?'554':'555')):'';
+  const r2=(n,i)=>`<tr><td class="l">${n}</td><td>${esc(L.time[i])}</td>${['gs','op'].map(g=>`<td>${esc(L[g][i].s)}</td><td>${esc(L[g][i].o)}</td><td>${esc(L[g][i].p)}</td><td>${fd(R.lev[g][i],0)}</td>`).join('')}</tr>`;
+  return `<p class="ttl">Книжка КГ-3М(н)Д для записи измерения расхода воды № ${z(t.num)}</p><p style="text-align:center">вертушкой, детальным способом, ${dt(t.date)||'—'}</p>
+  <p>Река: <b>${z(t.river)}</b>. Пост: <b>${z(t.post)}</b>. Створ № ${z(t.stvor)}${t.dist?` (${esc(t.dist)} км от осн. поста)`:''}. Постоянное начало: ${z(t.zero)} на ${t.zeroBank==='right'?'правом':'левом'} берегу.</p>
+  <p>Расход измерил: ${z(t.by1)}; вычислил: ${z(t.by2)}; проверил: ${z(t.by3)}; гл. гидролог: ${z(t.by4)}.</p>
+  <p>Погода: ${z(t.weather)}. Ветер: ${z(t.wind)}. Река: ${z(t.riverSt)}. Вертушка ${z(t.meter)} № ${z(t.meterNo)}, контакт через ${z(t.contact)} об., тарировка № ${z(t.tarNo)} от ${dt(t.tarDate)||'—'}. Опускалась: ${z(t.lower)}. Груз: ${z(t.load)}, ${z(t.mass)} кг.${t.note?' Замечания: '+esc(t.note):''}</p>
+  <h2>Принятые данные</h2>${acceptedTables(R)}
+  <h2>Высота уровня, см</h2><table><thead><tr><th rowspan="2">Наблюдения</th><th rowspan="2">Время</th><th colspan="4">Гидроствор</th><th colspan="4">Основной пост</th></tr><tr>${'<th>№ сваи</th><th>отсчёт</th><th>приводка</th><th>над «0»</th>'.repeat(2)}</tr></thead><tbody>${r2('Перед измерением',0)}${r2('Во время',1)}${r2('По окончании',2)}<tr><td class="l" colspan="2">Расчётный уровень</td><td colspan="4"><b>${fd(R.lev.Hgs,0)}</b></td><td colspan="4"><b>${fd(R.lev.Hop,0)}</b></td></tr></tbody></table><p>При промерах: ${fd(R.lev.s0,0)||'—'} и ${fd(R.lev.s1,0)||'—'} см. Срезка ${fd(R.lev.cut,0)} см. Уклон ${R.slope.I===null?'—':FMT.I(R.slope.I,m)} ‰.</p>
+  <h2 class="pb">Промеры</h2><table><thead><tr>${['№','Код, № верт.','Расст., м','Глубина со срезкой, м','I','II'].concat(ice?['Лёд','Шуга','Угол, °','Поправка']:[],['Рабочая глубина, м','Глубина между, м','Расст. между, м','Площадь между промерн., м²','Площадь между скоростн., м²']).map(x=>`<th>${x}</th>`).join('')}</tr><tr class="no">${[0,1,2,3,4,5].concat(ice?[7,8,9,10]:[],[11,12,13,14,15]).map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${R.rows.map((o,i)=>{const n=o.next;return `<tr><td>=${30+i}</td><td>${code(o,i)}</td><td>${fd(o.x,2)}</td><td>${fd(o.hc,2)}</td><td>${esc(o.r.h1)}</td><td>${esc(o.r.h2)}</td>${ice?`<td>${esc(o.r.ice)}</td><td>${esc(o.r.slush)}</td><td>${esc(o.r.ang)}</td><td>${o.corr?fd(o.corr,2):''}</td>`:''}<td>${fd(o.hw,2)}</td><td>${n&&n.hm!==null?fd(rd(n.hm,2,m),2):''}</td><td>${n?fd(n.b,2):''}</td><td>${n&&!n.land?FMT.F(n.f,m):''}</td><td>${o.comp&&o.comp.kind!=='land'?FMT.F(o.comp.f,m):''}</td></tr>`;}).join('')}<tr><th colspan="${ice?13:9}">Fв</th><td><b>${R.ok?FMT.F(R.Fv,m):''}</b></td><td></td></tr></tbody></table><p>Графы 12–14 относятся к промежутку до следующей строки, графа 15 — к промежутку от предыдущей скоростной вертикали (уреза) до данной.</p>
+  <h2 class="pb">Скорости</h2><table><thead><tr>${['№','Раб. глуб., м','Точка','Опуск., м','Об. за приём',1,2,3,4,5,6,7,8,'Сумма об.','n, об/с','v, м/с','vср, м/с'].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${R.verts.map(v=>{const P=PTS.filter(p=>v.v[p.k]!==undefined),V=v.row.r.vel;return P.map((p,j)=>{const q=V.pts[p.k]||{t:[]},e=v.pts[p.k];return `<tr>${j?'':`<td rowspan="${P.length}">${v.no}</td><td rowspan="${P.length}">${fd(v.row.hw,2)}</td>`}<td>${p.name}</td><td>${esc(q.z)}</td><td>${esc(q.rev)}</td>${[0,1,2,3,4,5,6,7].map(n=>`<td>${esc((q.t||[])[n])}</td>`).join('')}<td>${e.N===null?'':e.N}</td><td>${fd(e.n,2)}</td><td>${fd(e.v,+S.set.vPrec)}</td>${j?'':`<td rowspan="${P.length}"><b>${fd(v.vm,2)}</b></td>`}</tr>`;}).join('');}).join('')}</tbody></table>
+  <h2 class="pb">Вычисление расхода</h2>${discTable(R)}<h2 class="pb">Графическая обработка</h2>${section(R,true)}<h2 class="pb">Эпюры скоростей</h2>${epures(R)}<h2 class="pb">Ход расчёта</h2>${steps(R)}`;
+}
+/* ---------- обновление вычисляемых полей ---------- */
+function outs(){
+  const m=M(),o={},L=R.lev; ['gs','op'].forEach(g=>L[g].forEach((v,i)=>o[`lev.${g}.${i}`]=fd(v,0)));
+  ['dgs','dop','Hgs','Hop','s0','s1','cut'].forEach(k=>o['lev.'+k]=L[k]===null?'':String(+L[k].toFixed(1)).replace('.',',')); const sl=R.slope;
+  o['sl.d']=[sl.d0,sl.d1].filter(x=>x!==null).map(x=>fd(x,2)).join(' / ')||'—'; o['sl.c']=sl.calc===null?'—':FMT.I(sl.calc,m); o['sl.I']=sl.I===null?'—':FMT.I(sl.I,m);
+  o.cal=R.calN?`Распознано значений: ${R.calN}, n от ${fd(R.calRange[0],2)} до ${fd(R.calRange[1],2)} об/с.`:'Таблица не заполнена.';
+  R.rows.forEach((r,i)=>{const p=`row.${i}.`,n=r.next;o[p+'hw']=fd(r.hw,2);o[p+'hc']=fd(r.hc,2);o[p+'hm']=n&&n.hm!==null?fd(rd(n.hm,2,m),2):'';o[p+'b']=n?fd(n.b,2):'';o[p+'f']=n?(n.land?'суша':FMT.F(n.f,m)):'';o[p+'F']=r.comp&&r.comp.kind!=='land'?FMT.F(r.comp.f,m):'';});
+  o.Fv=R.ok?FMT.F(R.Fv,m):'—';o.B=R.ok?FMT.B(R.B,m):'—';o.hcp=R.ok?FMT.h(R.hcp,m):'—';o.Qg=R.G?FMT.Q(R.G.Q,m):'—';
+  const v=R.verts[cur]; if(v){o['cv.x']=fd(v.row.x,2)||'—';o['cv.h']=fd(v.row.hw,2)||'—';PTS.forEach(P=>{const e=v.pts[P.k];o['cv.N.'+P.k]=e.N===null?'':String(e.N);o['cv.n.'+P.k]=fd(e.n,2);o['cv.vc.'+P.k]=fd(e.vc,+S.set.vPrec);o['cv.v.'+P.k]=fd(e.v,+S.set.vPrec);});}
+  $$('[data-out]').forEach(e=>e.textContent=o[e.dataset.out]===undefined?'':o[e.dataset.out]);
+  if(v) $$('[data-ph]').forEach(e=>{const P=PTS.find(p=>p.k===e.dataset.ph);e.placeholder=v.row.hw&&P.k!=='p'&&P.k!=='d'?fd(P.f*v.row.hw,2):'';});
+  if(tab==='depth'&&S.set.ice) R.rows.forEach((r,i)=>{const el=$(`[data-p="rows.${i}.corr"]`);if(el) el.placeholder=r.corrAuto?fd(r.corrAuto,2):'';});
+}
+const LIVE={
+  profile:()=>section(R,false), disc:()=>discTable(R), variants, accepted:()=>acceptedTables(R), issues:()=>issueList(R.issues), steps:()=>steps(R),
+  section:()=>section(R,true), epures:()=>epures(R), gtab:()=>gtab(R), report,
+  chips:()=>R.verts.map((v,i)=>{const q=R.issues.filter(x=>x.vert===v.no),c=q.some(x=>x.lvl==='err')?'err':q.some(x=>x.lvl==='warn')?'warn':'';return `<button type="button" class="chip ${c}" data-cv="${i}" aria-current="${i===cur}"><b>${v.no}</b><span>${fd(v.vm,2)||'—'}</span></button>`;}).join(''),
+  formula:()=>{const v=R.verts[cur];if(!v)return'';if(v.raw===null)return'Введите отсчёты или скорости, чтобы вычислить среднюю скорость.';const f=FORMULAS[v.fk];let h=`vср = ${esc(v.sub)}${f?' = '+fd(v.raw,4):''} ${f?'≈':'→'} <b>${fd(v.calc,2)} м/с</b><br><small style="color:var(--ink2)">${f?f.name:''}${v.auto&&f?', выбрана автоматически':''}${v.vgr!==undefined?`; по площади эпюры ${fd(v.vgr,2)} м/с`:''}</small>`;if(S.set.vavgSource==='book'&&v.book!==null)h+=`<br><small>В расчёт принято значение из книжки: <b>${fd(v.book,2)}</b></small>`;return h;},
+  epure:()=>epure(R.verts[cur],250,290), vissues:()=>issueList(R.issues.filter(x=>x.vert===cur+1))
+};
+const TABS=[['data','1. Исходные данные',vData],['depth','2. Промеры',vDepth],['vel','3. Скорости',vVel],['disc','4. Расход',vDisc],['charts','5. Графики',vCharts],['rep','6. Отчёт',vReport]];
+function refresh(){
+  R=compute(S); const m=M(),q=R.Q!==null&&R.ok,c=(t,v,u)=>`<div><span>${t}</span><b>${v||'—'}${v&&u?`<i>${u}</i>`:''}</b></div>`;
+  $('#sum').innerHTML=c('Расход воды Q',q?FMT.Q(R.Q,m):'','м³/с')+c('Площадь Fв',R.ok?FMT.F(R.Fv,m):'','м²')+c('vср',q?FMT.v(R.vcp,m):'','м/с')+c('vнаиб',R.vmax===null?'':FMT.v(R.vmax,m),'м/с')+c('Ширина B',R.ok?FMT.B(R.B,m):'','м')+c('hср',R.ok?FMT.h(R.hcp,m):'','м')+c('hнаиб',R.ok?FMT.h(R.hmax,m):'','м')+c('Уклон I',R.slope.I===null?'':FMT.I(R.slope.I,m),'‰');
+  $('#nav').innerHTML=TABS.map(([k,n])=>{const L=R.issues.filter(x=>x.tab===k&&x.lvl!=='note'),e=L.filter(x=>x.lvl==='err').length;return `<button type="button" role="tab" data-tab="${k}" aria-selected="${k===tab}">${n}${L.length?`<span class="bd ${e?'err':''}" title="${e?'Ошибок: '+e+'. ':''}Требуют внимания: ${L.length}">${L.length}</span>`:''}</button>`;}).join('');
+  const t=S.meta; $('#sub').textContent=[t.river&&'р. '+t.river,t.post&&'пост '+t.post,t.date&&dt(t.date)].filter(Boolean).join(', ')||'Новый расчёт';
+  outs(); $$('#view [data-live]').forEach(e=>e.innerHTML=LIVE[e.dataset.live]()); $$('[data-num]').forEach(e=>e.classList.toggle('bad',e.value.trim()!==''&&num(e.value)===null));
+  save();
+}
+let warned=false;
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){ if(!warned){warned=true;toast('Браузер не даёт сохранять данные. Используйте «Сохранить файл».');} } }
+function draw(){ $('#view').innerHTML=TABS.find(t=>t[0]===tab)[2](); refresh(); }
+function go(t,v){ tab=t; if(v) cur=v-1; draw(); scrollTo(0,0); }
+let tt; function toast(s){ $$('.toast').forEach(e=>e.remove()); const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=s;document.body.append(d);clearTimeout(tt);tt=setTimeout(()=>d.remove(),3500); }
+function dl(name,text,type){ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000); }
+const fname=()=>('расход_'+[S.meta.river,S.meta.date].filter(Boolean).join('_')).replace(/[\\/:*?"<>|\s]+/g,'_');
+function csv(){ const d=document.createElement('div');d.innerHTML=report(); const L=[];$$('h2,table',d).forEach(e=>{ if(e.tagName==='H2'){L.push('');L.push(e.textContent);return;} if(e.querySelector('svg'))return; const span=[];
+    [...e.rows].forEach(tr=>{const row=[];let c=0;[...tr.cells].forEach(td=>{while(span[c]>0){span[c]--;row[c++]='';}const t=td.textContent.trim();row[c]=t;for(let k=0;k<td.colSpan;k++){span[c]=td.rowSpan-1;if(k)row[c]='';c++;}});while(span[c]>0){span[c]--;row[c++]='';}L.push(row.map(x=>/[;"\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x).join(';'));});});
+  dl(fname()+'.csv','﻿'+L.join('\r\n'),'text/csv;charset=utf-8'); }
+const ACT={
+  cal21(){S.calib.text=CAL_GR21;draw();}, cal55(){S.calib.text=CAL_GR55;draw();},
+  prev(){cur--;draw();}, next(){cur++;draw();}, allpts(){S.set.allPts=!S.set.allPts;draw();},
+  sortx(){S.rows=S.rows.map((r,i)=>[r,i]).sort((a,b)=>{const x=num(a[0].x),y=num(b[0].x);return x===null||y===null?a[1]-b[1]:x-y||a[1]-b[1];}).map(a=>a[0]);draw();},
+  print(){$('#report').innerHTML=report();print();}, csv, svg(){const s=$('svg.sec');if(s)dl(fname()+'.svg',s.outerHTML,'image/svg+xml');},
+  save(){dl(fname()+'.json',JSON.stringify(S,null,1),'application/json');}, open(){$('#file').click();},
+  blank(){ if(confirm('Очистить все поля и начать новый расчёт? Несохранённые в файл данные пропадут.')){S=blank();cur=0;go('data');} },
+  sample(){ if(confirm('Загрузить пример «Сылва, 16.06.2026»? Текущие данные будут заменены.')){S=sampleSylva();cur=0;go('disc');} }
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return; const d=b.dataset;
+  if(d.tab) go(d.tab); else if(d.a) ACT[d.a](); else if(d.go) go(d.go,+d.vert||0); else if(d.cv!==undefined){cur=+d.cv;draw();}
+  else if(d.set){ set(d.set,d.v==='true'?true:d.v==='false'?false:d.v); const y=scrollY; draw(); scrollTo(0,y); }
+  else if(d.ins!==undefined){ const i=+d.ins,n=newRow('v'); S.rows.splice(i+1,0,n); draw(); const el=$(`[data-p="rows.${i+1}.x"]`); if(el) el.focus(); }
+  else if(d.del!==undefined){ const i=+d.del,r=S.rows[i],has=r.vel&&Object.keys(r.vel.pts).length; if(S.rows.length<=2){toast('Должно остаться хотя бы две строки.');return;} if(!has||confirm('У этой вертикали есть измеренные скорости. Удалить строку?')){S.rows.splice(i,1);draw();} }
+});
+document.addEventListener('input',e=>{ const el=e.target; if(el.dataset.p&&el.tagName!=='SELECT'){ set(el.dataset.p,el.value); refresh(); } });
+document.addEventListener('change',e=>{ const el=e.target;
+  if(el.dataset.type!==undefined){ const r=S.rows[+el.dataset.type]; r.t=el.value; if(r.t==='v'&&!r.vel) r.vel=newVel(); if(r.t==='e'&&!r.k) r.k='0.7'; draw(); }
+  else if(el.dataset.p&&el.tagName==='SELECT'){ set(el.dataset.p,el.value); const y=scrollY; draw(); scrollTo(0,y); }
+  else if(el.id==='file'&&el.files[0]){ el.files[0].text().then(t=>{S=norm(JSON.parse(t));cur=0;go('disc');toast('Файл открыт.');}).catch(x=>toast('Не удалось открыть файл: '+x.message)); el.value=''; } });
+/* навигация по ячейкам */
+document.addEventListener('keydown',e=>{ const el=e.target; if(el.tagName!=='INPUT'||!el.closest('td.i')) return; const td=el.closest('td'),tr=td.parentNode; let t=null;
+  const vert=s=>{let r=s>0?tr.nextElementSibling:tr.previousElementSibling;while(r){const i=r.cells[td.cellIndex]&&$('input',r.cells[td.cellIndex]);if(i)return i;r=s>0?r.nextElementSibling:r.previousElementSibling;}return null;};
+  if(e.key==='Enter'||e.key==='ArrowDown') t=vert(e.shiftKey?-1:1); else if(e.key==='ArrowUp') t=vert(-1);
+  else if(e.key==='ArrowRight'&&el.selectionStart===el.value.length||e.key==='ArrowLeft'&&el.selectionEnd===0){ const L=$$('td.i input',tr);t=L[L.indexOf(el)+(e.key==='ArrowRight'?1:-1)]; }
+  if(t){e.preventDefault();t.focus();t.select();} });
+/* вставка из Excel: строки — по вертикали, табуляции (или пробелы в отсчётах) — по горизонтали */
+document.addEventListener('paste',e=>{ const el=e.target; if(el.tagName!=='INPUT'||!el.closest('td.i')) return; const txt=(e.clipboardData.getData('text')||'').replace(/\r/g,'').replace(/\n+$/,''); const times=/\.t\.\d$/.test(el.dataset.p);
+  const g=txt.split('\n').map(r=>r.includes('\t')?r.split('\t'):times?r.trim().split(/\s+/):[r]); if(g.length===1&&g[0].length===1) return; e.preventDefault();
+  let tr=el.closest('tr'),td=el.closest('td'),si=$$('input',tr).indexOf(el); const ci=td.cellIndex;
+  let ri=S.rows.findIndex((_,i)=>el.dataset.p.startsWith(`rows.${i}.`)&&tab==='depth');
+  if(ri>=0){ const keys=['x','h1','h2'].concat(S.set.ice?['ice','slush','ang','corr']:[]),k0=keys.indexOf(el.dataset.p.split('.')[2]); while(S.rows.length<ri+g.length) S.rows.splice(S.rows.length-1,0,newRow('v')); g.forEach((r,j)=>{ r.forEach((v,k)=>{if(keys[k0+k])S.rows[ri+j][keys[k0+k]]=v.trim();}); }); draw(); toast('Вставлено строк: '+g.length); return; }
+  for(const r of g){ if(!tr) break; const L=$$('input',tr); r.forEach((v,k)=>{const i=L[si+k];if(i&&i.dataset.p){i.value=v.trim();set(i.dataset.p,i.value);}}); tr=tr.nextElementSibling; }
+  refresh(); });
+/* подсказка на графике */
+document.addEventListener('mousemove',e=>{ const s=e.target.closest&&e.target.closest('svg.sec'),tip=$('#tip'); $$('svg.sec .xh').forEach(l=>{if(!s||!s.contains(l))l.setAttribute('visibility','hidden');}); if(!s||!R.ok){tip.style.display='none';return;}
+  const b=s.getBoundingClientRect(),w=+s.dataset.w,l=+s.dataset.l,r=+s.dataset.r,px=(e.clientX-b.left)/b.width*w,x0=R.W[0].x,x1=R.W[R.W.length-1].x,x=x0+(px-l)/(w-l-r)*(x1-x0); if(x<x0||x>x1){tip.style.display='none';return;}
+  const G=R.G,h=G?G.hf(x):(()=>{for(let i=0;i<R.W.length-1;i++)if(x<=R.W[i+1].x){const a=R.W[i],c=R.W[i+1];return a.hc+(c.hc-a.hc)*(x-a.x)/(c.x-a.x);}return 0;})(); const near=R.W.find(o=>o.t==='v'&&Math.abs(o.x-x)<(x1-x0)*.006);
+  tip.innerHTML=`${near?`<b>Вертикаль ${near.no}</b><br>`:''}Расстояние ${fd(x,2)} м<br>Глубина ${fd(h,2)} м`+(G&&tab!=='depth'?`<br>vср ${fd(G.vf(x),2)}, пов. ${fd(G.surf(x),2)}, дон. ${fd(G.bot(x),2)} м/с<br>q ${fd(Math.max(0,G.qf(x)),2)} м²/с`:'');
+  tip.style.display='block'; const tw=tip.offsetWidth; tip.style.left=(e.clientX+16+tw>innerWidth?e.clientX-tw-14:e.clientX+16)+'px';tip.style.top=Math.min(e.clientY+14,innerHeight-tip.offsetHeight-6)+'px'; const L=$('.xh',s);L.setAttribute('x1',px);L.setAttribute('x2',px);L.setAttribute('visibility','visible'); });
+addEventListener('beforeprint',()=>{$('#report').innerHTML=report();});
+(function(){ let s=null; try{s=localStorage.getItem(KEY);}catch(e){} try{S=s?norm(JSON.parse(s)):sampleSylva();}catch(e){S=sampleSylva();} draw(); })();
+</script>
+</body>
+</html>
